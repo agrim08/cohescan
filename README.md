@@ -275,5 +275,3 @@ Hand-labelled top-10 findings (`tests/corpus/labelled.json`): `component-bloat` 
 Static-only: never runs `node_modules` scripts, never imports or evaluates target code, makes zero network calls, and skips symlinks outside the audited root.
 
 [MIT](./LICENSE)
-#   m o d u l e n s  
- 
