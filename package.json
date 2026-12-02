@@ -2,7 +2,16 @@
   "name": "modulens",
   "version": "0.1.0",
   "description": "Static structural health analyzer for React, Next.js, and Vite codebases",
+  "author": "Agrim Gupta",
   "license": "MIT",
+  "homepage": "https://github.com/agrim08/modulens#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/agrim08/modulens.git"
+  },
+  "bugs": {
+    "url": "https://github.com/agrim08/modulens/issues"
+  },
   "type": "module",
   "bin": {
     "modulens": "./dist/cli/index.js"
