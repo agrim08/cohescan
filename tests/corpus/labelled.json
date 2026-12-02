@@ -1,0 +1,924 @@
+﻿{
+    "scoringVersion": "s1",
+    "fileDeductionK": 180,
+    "cyclePenaltyBp": 800,
+    "ruleSummary": [
+        {
+            "ruleId": "circular-dependency",
+            "total": 7,
+            "actionable": 5,
+            "debatable": 2,
+            "wrong": 0,
+            "actionablePct": 71.4,
+            "wrongPct": 0
+        },
+        {
+            "ruleId": "component-bloat",
+            "total": 43,
+            "actionable": 34,
+            "debatable": 8,
+            "wrong": 1,
+            "actionablePct": 79.1,
+            "wrongPct": 2.3
+        },
+        {
+            "ruleId": "hook-soup",
+            "total": 11,
+            "actionable": 9,
+            "debatable": 1,
+            "wrong": 1,
+            "actionablePct": 81.8,
+            "wrongPct": 9.1
+        },
+        {
+            "ruleId": "high-fan-out",
+            "total": 7,
+            "actionable": 7,
+            "debatable": 0,
+            "wrong": 0,
+            "actionablePct": 100,
+            "wrongPct": 0
+        }
+    ],
+    "repos": [
+        {
+            "repo": "next-commerce",
+            "score": {
+                "bp": 10000,
+                "display": "100.0",
+                "grade": "A"
+            },
+            "counts": {
+                "auditedFiles": 64,
+                "componentFiles": 41,
+                "critical": 0,
+                "warning": 0,
+                "advisory": 1,
+                "suppressed": 0,
+                "skipped": 0
+            },
+            "durationMs": 413,
+            "top10": [
+                {
+                    "ruleId": "circular-dependency",
+                    "severity": "info",
+                    "confidence": "medium",
+                    "filePath": "components/layout/search/filter/dropdown.tsx",
+                    "startLine": 1,
+                    "endLine": 1,
+                    "fingerprint": "c32f784906e7d03b",
+                    "label": "debatable"
+                }
+            ]
+        },
+        {
+            "repo": "shadcn-taxonomy",
+            "score": {
+                "bp": 10000,
+                "display": "100.0",
+                "grade": "A"
+            },
+            "counts": {
+                "auditedFiles": 114,
+                "componentFiles": 91,
+                "critical": 0,
+                "warning": 0,
+                "advisory": 0,
+                "suppressed": 0,
+                "skipped": 0
+            },
+            "durationMs": 583,
+            "top10": []
+        },
+        {
+            "repo": "calcom",
+            "score": {
+                "bp": 9355,
+                "display": "93.6",
+                "grade": "A"
+            },
+            "counts": {
+                "auditedFiles": 351,
+                "componentFiles": 223,
+                "critical": 0,
+                "warning": 2,
+                "advisory": 5,
+                "suppressed": 0,
+                "skipped": 0
+            },
+            "durationMs": 1551,
+            "top10": [
+                {
+                    "ruleId": "component-bloat",
+                    "severity": "warning",
+                    "confidence": "high",
+                    "filePath": "components/apps/btcpayserver/Setup.tsx",
+                    "startLine": 73,
+                    "endLine": 352,
+                    "fingerprint": "f343580f456dbd89",
+                    "label": "actionable"
+                },
+                {
+                    "ruleId": "component-bloat",
+                    "severity": "warning",
+                    "confidence": "high",
+                    "filePath": "components/booking/CancelBooking.tsx",
+                    "startLine": 118,
+                    "endLine": 342,
+                    "fingerprint": "950e93fd7381368f",
+                    "label": "actionable"
+                },
+                {
+                    "ruleId": "component-bloat",
+                    "severity": "warning",
+                    "confidence": "medium",
+                    "filePath": "components/apps/AppPage.tsx",
+                    "startLine": 66,
+                    "endLine": 515,
+                    "fingerprint": "324b929e861f60e9",
+                    "label": "actionable"
+                },
+                {
+                    "ruleId": "component-bloat",
+                    "severity": "warning",
+                    "confidence": "medium",
+                    "filePath": "components/booking/BookingListItem.tsx",
+                    "startLine": 130,
+                    "endLine": 544,
+                    "fingerprint": "e16f1332a2de5281",
+                    "label": "actionable"
+                },
+                {
+                    "ruleId": "component-bloat",
+                    "severity": "warning",
+                    "confidence": "medium",
+                    "filePath": "components/booking/actions/BookingActionsDropdown.tsx",
+                    "startLine": 63,
+                    "endLine": 674,
+                    "fingerprint": "54f07f77d8b5069a",
+                    "label": "actionable"
+                },
+                {
+                    "ruleId": "component-bloat",
+                    "severity": "warning",
+                    "confidence": "medium",
+                    "filePath": "components/dialog/ReassignDialog.tsx",
+                    "startLine": 63,
+                    "endLine": 353,
+                    "fingerprint": "626d3ab42effcdd2",
+                    "label": "debatable"
+                },
+                {
+                    "ruleId": "component-bloat",
+                    "severity": "warning",
+                    "confidence": "medium",
+                    "filePath": "components/ui/UsernameAvailability/PremiumTextfield.tsx",
+                    "startLine": 55,
+                    "endLine": 335,
+                    "fingerprint": "c40481f4d4c4ba7d",
+                    "label": "debatable"
+                }
+            ]
+        },
+        {
+            "repo": "dubinc",
+            "score": {
+                "bp": 8316,
+                "display": "83.2",
+                "grade": "B"
+            },
+            "counts": {
+                "auditedFiles": 1043,
+                "componentFiles": 203,
+                "critical": 0,
+                "warning": 5,
+                "advisory": 6,
+                "suppressed": 0,
+                "skipped": 0
+            },
+            "durationMs": 3047,
+            "top10": [
+                {
+                    "ruleId": "component-bloat",
+                    "severity": "warning",
+                    "confidence": "high",
+                    "filePath": "app/app.dub.co/(dashboard)/[slug]/(ee)/settings/domains/page-client.tsx",
+                    "startLine": 36,
+                    "endLine": 294,
+                    "fingerprint": "10ed5d422246e758",
+                    "label": "actionable"
+                },
+                {
+                    "ruleId": "component-bloat",
+                    "severity": "warning",
+                    "confidence": "high",
+                    "filePath": "app/app.dub.co/(dashboard)/[slug]/(ee)/settings/security/saml.tsx",
+                    "startLine": 23,
+                    "endLine": 249,
+                    "fingerprint": "6de9b99eb9e9e371",
+                    "label": "actionable"
+                },
+                {
+                    "ruleId": "component-bloat",
+                    "severity": "warning",
+                    "confidence": "high",
+                    "filePath": "app/app.dub.co/(dashboard)/[slug]/(ee)/settings/tracking/site-visit-tracking-field.tsx",
+                    "startLine": 30,
+                    "endLine": 270,
+                    "fingerprint": "d4427f7a53cfcdd0",
+                    "label": "actionable"
+                },
+                {
+                    "ruleId": "component-bloat",
+                    "severity": "warning",
+                    "confidence": "high",
+                    "filePath": "app/app.dub.co/(dashboard)/[slug]/links/tags/tag-card.tsx",
+                    "startLine": 32,
+                    "endLine": 222,
+                    "fingerprint": "965da41d9362c1b9",
+                    "label": "debatable"
+                },
+                {
+                    "ruleId": "hook-soup",
+                    "severity": "warning",
+                    "confidence": "high",
+                    "filePath": "lib/integrations/google-ads/ui/settings.tsx",
+                    "startLine": 72,
+                    "endLine": 343,
+                    "fingerprint": "c4a80564b94ccdcd",
+                    "label": "debatable"
+                },
+                {
+                    "ruleId": "component-bloat",
+                    "severity": "warning",
+                    "confidence": "medium",
+                    "filePath": "app/app.dub.co/(dashboard)/[slug]/(ee)/settings/billing/plan-usage.tsx",
+                    "startLine": 50,
+                    "endLine": 409,
+                    "fingerprint": "d16848515adc04eb",
+                    "label": "actionable"
+                },
+                {
+                    "ruleId": "component-bloat",
+                    "severity": "warning",
+                    "confidence": "medium",
+                    "filePath": "app/app.dub.co/(dashboard)/[slug]/(ee)/settings/billing/upgrade/page.tsx",
+                    "startLine": 56,
+                    "endLine": 394,
+                    "fingerprint": "75a461aa6b1c47d3",
+                    "label": "debatable"
+                },
+                {
+                    "ruleId": "component-bloat",
+                    "severity": "warning",
+                    "confidence": "medium",
+                    "filePath": "app/app.dub.co/(dashboard)/[slug]/(ee)/settings/billing/usage-chart.tsx",
+                    "startLine": 64,
+                    "endLine": 588,
+                    "fingerprint": "86c49c1d0bb244d3",
+                    "label": "actionable"
+                },
+                {
+                    "ruleId": "component-bloat",
+                    "severity": "warning",
+                    "confidence": "medium",
+                    "filePath": "app/app.dub.co/(dashboard)/[slug]/(ee)/settings/integrations/[integrationSlug]/page-client.tsx",
+                    "startLine": 73,
+                    "endLine": 484,
+                    "fingerprint": "764108f1389008af",
+                    "label": "actionable"
+                },
+                {
+                    "ruleId": "component-bloat",
+                    "severity": "warning",
+                    "confidence": "medium",
+                    "filePath": "app/app.dub.co/(dashboard)/[slug]/(ee)/settings/members/page.tsx",
+                    "startLine": 54,
+                    "endLine": 387,
+                    "fingerprint": "ebb1f755344ea1b3",
+                    "label": "debatable"
+                }
+            ]
+        },
+        {
+            "repo": "documenso",
+            "score": {
+                "bp": 6253,
+                "display": "62.5",
+                "grade": "C"
+            },
+            "counts": {
+                "auditedFiles": 606,
+                "componentFiles": 528,
+                "critical": 2,
+                "warning": 19,
+                "advisory": 23,
+                "suppressed": 0,
+                "skipped": 0
+            },
+            "durationMs": 3441,
+            "top10": [
+                {
+                    "ruleId": "circular-dependency",
+                    "severity": "critical",
+                    "confidence": "high",
+                    "filePath": "app/components/dialogs/organisation-create-dialog.tsx",
+                    "startLine": 1,
+                    "endLine": 1,
+                    "fingerprint": "92d27d423ba5ce80",
+                    "label": "actionable"
+                },
+                {
+                    "ruleId": "circular-dependency",
+                    "severity": "critical",
+                    "confidence": "high",
+                    "filePath": "app/components/general/document-signing/document-signing-auth-2fa.tsx",
+                    "startLine": 1,
+                    "endLine": 1,
+                    "fingerprint": "509d238aac226259",
+                    "label": "actionable"
+                },
+                {
+                    "ruleId": "hook-soup",
+                    "severity": "warning",
+                    "confidence": "high",
+                    "filePath": "app/components/embed/authoring/configure-fields-view.tsx",
+                    "startLine": 51,
+                    "endLine": 657,
+                    "fingerprint": "10840180ea152ce9",
+                    "label": "actionable"
+                },
+                {
+                    "ruleId": "component-bloat",
+                    "severity": "warning",
+                    "confidence": "high",
+                    "filePath": "app/components/embed/embed-document-signing-page-v1.tsx",
+                    "startLine": 66,
+                    "endLine": 618,
+                    "fingerprint": "b1c2e5ecfc082622",
+                    "label": "actionable"
+                },
+                {
+                    "ruleId": "hook-soup",
+                    "severity": "warning",
+                    "confidence": "high",
+                    "filePath": "app/components/embed/embed-document-signing-page-v2.tsx",
+                    "startLine": 26,
+                    "endLine": 290,
+                    "fingerprint": "c6e362e95a581103",
+                    "label": "actionable"
+                },
+                {
+                    "ruleId": "component-bloat",
+                    "severity": "warning",
+                    "confidence": "high",
+                    "filePath": "app/components/embed/multisign/multi-sign-document-signing-view.tsx",
+                    "startLine": 49,
+                    "endLine": 411,
+                    "fingerprint": "4a5d22f9ac8b66e1",
+                    "label": "actionable"
+                },
+                {
+                    "ruleId": "component-bloat",
+                    "severity": "warning",
+                    "confidence": "high",
+                    "filePath": "app/components/forms/signin.tsx",
+                    "startLine": 75,
+                    "endLine": 562,
+                    "fingerprint": "1b277720877d8b91",
+                    "label": "actionable"
+                },
+                {
+                    "ruleId": "component-bloat",
+                    "severity": "warning",
+                    "confidence": "high",
+                    "filePath": "app/components/general/direct-template/direct-template-signing-form.tsx",
+                    "startLine": 71,
+                    "endLine": 432,
+                    "fingerprint": "b4400bce9d2688bc",
+                    "label": "actionable"
+                },
+                {
+                    "ruleId": "component-bloat",
+                    "severity": "warning",
+                    "confidence": "high",
+                    "filePath": "app/components/general/document-signing/document-signing-form.tsx",
+                    "startLine": 52,
+                    "endLine": 313,
+                    "fingerprint": "0153e6958ca6508f",
+                    "label": "actionable"
+                },
+                {
+                    "ruleId": "high-fan-out",
+                    "severity": "warning",
+                    "confidence": "high",
+                    "filePath": "app/components/general/document-signing/document-signing-page-view-v1.tsx",
+                    "startLine": 76,
+                    "endLine": 438,
+                    "fingerprint": "1741a16072bae3af",
+                    "label": "actionable"
+                }
+            ]
+        },
+        {
+            "repo": "formbricks",
+            "score": {
+                "bp": 8982,
+                "display": "89.8",
+                "grade": "B"
+            },
+            "counts": {
+                "auditedFiles": 1484,
+                "componentFiles": 212,
+                "critical": 0,
+                "warning": 4,
+                "advisory": 6,
+                "suppressed": 0,
+                "skipped": 0
+            },
+            "durationMs": 4719,
+            "top10": [
+                {
+                    "ruleId": "component-bloat",
+                    "severity": "warning",
+                    "confidence": "high",
+                    "filePath": "app/(app)/workspaces/[workspaceId]/components/MainNavigation.tsx",
+                    "startLine": 133,
+                    "endLine": 661,
+                    "fingerprint": "68dc66d9836a670d",
+                    "label": "actionable"
+                },
+                {
+                    "ruleId": "hook-soup",
+                    "severity": "warning",
+                    "confidence": "high",
+                    "filePath": "app/(app)/workspaces/[workspaceId]/components/MainNavigation.tsx",
+                    "startLine": 133,
+                    "endLine": 661,
+                    "fingerprint": "d4e2d29b44853af1",
+                    "label": "actionable"
+                },
+                {
+                    "ruleId": "component-bloat",
+                    "severity": "warning",
+                    "confidence": "high",
+                    "filePath": "app/(app)/workspaces/[workspaceId]/settings/workspace/integrations/airtable/components/AddIntegrationModal.tsx",
+                    "startLine": 183,
+                    "endLine": 490,
+                    "fingerprint": "cac43f5794a8c668",
+                    "label": "debatable"
+                },
+                {
+                    "ruleId": "component-bloat",
+                    "severity": "warning",
+                    "confidence": "high",
+                    "filePath": "app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/summary/components/shareEmbedModal/anonymous-links-tab.tsx",
+                    "startLine": 32,
+                    "endLine": 415,
+                    "fingerprint": "84e08e1b2ac9410c",
+                    "label": "actionable"
+                },
+                {
+                    "ruleId": "component-bloat",
+                    "severity": "warning",
+                    "confidence": "medium",
+                    "filePath": "app/(app)/workspaces/[workspaceId]/settings/workspace/integrations/google-sheets/components/AddIntegrationModal.tsx",
+                    "startLine": 65,
+                    "endLine": 382,
+                    "fingerprint": "eb5e6daeac6bc642",
+                    "label": "actionable"
+                },
+                {
+                    "ruleId": "component-bloat",
+                    "severity": "warning",
+                    "confidence": "medium",
+                    "filePath": "app/(app)/workspaces/[workspaceId]/settings/workspace/integrations/notion/components/AddIntegrationModal.tsx",
+                    "startLine": 69,
+                    "endLine": 437,
+                    "fingerprint": "5100e51b0a87a49c",
+                    "label": "actionable"
+                },
+                {
+                    "ruleId": "component-bloat",
+                    "severity": "warning",
+                    "confidence": "medium",
+                    "filePath": "app/(app)/workspaces/[workspaceId]/settings/workspace/integrations/slack/components/AddChannelMappingModal.tsx",
+                    "startLine": 52,
+                    "endLine": 365,
+                    "fingerprint": "56c2ba3b4aab268d",
+                    "label": "actionable"
+                },
+                {
+                    "ruleId": "component-bloat",
+                    "severity": "warning",
+                    "confidence": "medium",
+                    "filePath": "app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/components/export-modal.tsx",
+                    "startLine": 340,
+                    "endLine": 648,
+                    "fingerprint": "1ccc36ad58cb5b50",
+                    "label": "debatable"
+                },
+                {
+                    "ruleId": "hook-soup",
+                    "severity": "warning",
+                    "confidence": "medium",
+                    "filePath": "app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/summary/components/SummaryPage.tsx",
+                    "startLine": 55,
+                    "endLine": 244,
+                    "fingerprint": "12af47d9faf8cbf3",
+                    "label": "actionable"
+                },
+                {
+                    "ruleId": "component-bloat",
+                    "severity": "warning",
+                    "confidence": "medium",
+                    "filePath": "app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/summary/components/SurveyAnalysisCTA.tsx",
+                    "startLine": 49,
+                    "endLine": 351,
+                    "fingerprint": "a38a4fc0b2405948",
+                    "label": "actionable"
+                }
+            ]
+        },
+        {
+            "repo": "mckay-chatbot-ui",
+            "score": {
+                "bp": 4685,
+                "display": "46.9",
+                "grade": "D"
+            },
+            "counts": {
+                "auditedFiles": 204,
+                "componentFiles": 142,
+                "critical": 3,
+                "warning": 9,
+                "advisory": 2,
+                "suppressed": 0,
+                "skipped": 0
+            },
+            "durationMs": 1000,
+            "top10": [
+                {
+                    "ruleId": "circular-dependency",
+                    "severity": "critical",
+                    "confidence": "high",
+                    "filePath": "components/sidebar/sidebar-switcher.tsx",
+                    "startLine": 1,
+                    "endLine": 1,
+                    "fingerprint": "fb330f670a865881",
+                    "label": "actionable"
+                },
+                {
+                    "ruleId": "circular-dependency",
+                    "severity": "critical",
+                    "confidence": "high",
+                    "filePath": "components/sidebar/sidebar.tsx",
+                    "startLine": 1,
+                    "endLine": 1,
+                    "fingerprint": "8d563643a9ffd954",
+                    "label": "actionable"
+                },
+                {
+                    "ruleId": "circular-dependency",
+                    "severity": "critical",
+                    "confidence": "high",
+                    "filePath": "lib/retrieval/processing/csv.ts",
+                    "startLine": 1,
+                    "endLine": 1,
+                    "fingerprint": "2d57faf4083793ba",
+                    "label": "actionable"
+                },
+                {
+                    "ruleId": "high-fan-out",
+                    "severity": "warning",
+                    "confidence": "high",
+                    "filePath": "app/[locale]/[workspaceid]/layout.tsx",
+                    "startLine": 27,
+                    "endLine": 183,
+                    "fingerprint": "f3ba8eb156ce69ad",
+                    "label": "actionable"
+                },
+                {
+                    "ruleId": "high-fan-out",
+                    "severity": "warning",
+                    "confidence": "high",
+                    "filePath": "components/chat/chat-ui.tsx",
+                    "startLine": 24,
+                    "endLine": 230,
+                    "fingerprint": "749660beda72c9d6",
+                    "label": "actionable"
+                },
+                {
+                    "ruleId": "component-bloat",
+                    "severity": "warning",
+                    "confidence": "high",
+                    "filePath": "components/messages/message.tsx",
+                    "startLine": 39,
+                    "endLine": 445,
+                    "fingerprint": "726ba7ceab2e60dd",
+                    "label": "actionable"
+                },
+                {
+                    "ruleId": "high-fan-out",
+                    "severity": "warning",
+                    "confidence": "high",
+                    "filePath": "components/sidebar/items/all/sidebar-create-item.tsx",
+                    "startLine": 41,
+                    "endLine": 254,
+                    "fingerprint": "954788c9e6f04825",
+                    "label": "actionable"
+                },
+                {
+                    "ruleId": "high-fan-out",
+                    "severity": "warning",
+                    "confidence": "high",
+                    "filePath": "components/sidebar/items/all/sidebar-update-item.tsx",
+                    "startLine": 97,
+                    "endLine": 680,
+                    "fingerprint": "ace7d1f9c13ae91e",
+                    "label": "actionable"
+                },
+                {
+                    "ruleId": "high-fan-out",
+                    "severity": "warning",
+                    "confidence": "high",
+                    "filePath": "components/sidebar/sidebar-data-list.tsx",
+                    "startLine": 31,
+                    "endLine": 344,
+                    "fingerprint": "cb9025ba1e9042cc",
+                    "label": "actionable"
+                },
+                {
+                    "ruleId": "component-bloat",
+                    "severity": "warning",
+                    "confidence": "high",
+                    "filePath": "components/utility/profile-settings.tsx",
+                    "startLine": 48,
+                    "endLine": 763,
+                    "fingerprint": "8d3f0bcfec44453c",
+                    "label": "actionable"
+                }
+            ]
+        },
+        {
+            "repo": "midday",
+            "score": {
+                "bp": 7800,
+                "display": "78.0",
+                "grade": "B"
+            },
+            "counts": {
+                "auditedFiles": 716,
+                "componentFiles": 540,
+                "critical": 0,
+                "warning": 19,
+                "advisory": 23,
+                "suppressed": 0,
+                "skipped": 0
+            },
+            "durationMs": 3225,
+            "top10": [
+                {
+                    "ruleId": "component-bloat",
+                    "severity": "warning",
+                    "confidence": "high",
+                    "filePath": "src/app/[locale]/(public)/p/[portalId]/portal-content.tsx",
+                    "startLine": 34,
+                    "endLine": 434,
+                    "fingerprint": "a3beb47e5c590dd8",
+                    "label": "actionable"
+                },
+                {
+                    "ruleId": "component-bloat",
+                    "severity": "warning",
+                    "confidence": "high",
+                    "filePath": "src/components/bank-account.tsx",
+                    "startLine": 94,
+                    "endLine": 490,
+                    "fingerprint": "9585a4fe54a8c989",
+                    "label": "actionable"
+                },
+                {
+                    "ruleId": "component-bloat",
+                    "severity": "warning",
+                    "confidence": "high",
+                    "filePath": "src/components/chat/chat-input.tsx",
+                    "startLine": 250,
+                    "endLine": 835,
+                    "fingerprint": "1a8f42881bb757df",
+                    "label": "actionable"
+                },
+                {
+                    "ruleId": "hook-soup",
+                    "severity": "warning",
+                    "confidence": "high",
+                    "filePath": "src/components/chat/chat-input.tsx",
+                    "startLine": 250,
+                    "endLine": 835,
+                    "fingerprint": "d0b71aef24a21ba9",
+                    "label": "actionable"
+                },
+                {
+                    "ruleId": "component-bloat",
+                    "severity": "warning",
+                    "confidence": "high",
+                    "filePath": "src/components/inbox/inbox-details.tsx",
+                    "startLine": 47,
+                    "endLine": 595,
+                    "fingerprint": "779fc7399f5eb670",
+                    "label": "actionable"
+                },
+                {
+                    "ruleId": "hook-soup",
+                    "severity": "warning",
+                    "confidence": "high",
+                    "filePath": "src/components/inbox/inbox-view.tsx",
+                    "startLine": 28,
+                    "endLine": 436,
+                    "fingerprint": "29e8acee285f1598",
+                    "label": "actionable"
+                },
+                {
+                    "ruleId": "component-bloat",
+                    "severity": "warning",
+                    "confidence": "high",
+                    "filePath": "src/components/inbox/match-transaction.tsx",
+                    "startLine": 26,
+                    "endLine": 255,
+                    "fingerprint": "2ca2b5d8195aed01",
+                    "label": "debatable"
+                },
+                {
+                    "ruleId": "component-bloat",
+                    "severity": "warning",
+                    "confidence": "high",
+                    "filePath": "src/components/invoice-toolbar.tsx",
+                    "startLine": 37,
+                    "endLine": 314,
+                    "fingerprint": "6da8b4b96926dbf8",
+                    "label": "actionable"
+                },
+                {
+                    "ruleId": "component-bloat",
+                    "severity": "warning",
+                    "confidence": "high",
+                    "filePath": "src/components/invoice/settings-menu.tsx",
+                    "startLine": 131,
+                    "endLine": 829,
+                    "fingerprint": "7fb98fdce65571cd",
+                    "label": "actionable"
+                },
+                {
+                    "ruleId": "hook-soup",
+                    "severity": "warning",
+                    "confidence": "high",
+                    "filePath": "src/components/invoice/summary.tsx",
+                    "startLine": 12,
+                    "endLine": 254,
+                    "fingerprint": "8f7a1845e716d08f",
+                    "label": "actionable"
+                }
+            ]
+        },
+        {
+            "repo": "excalidraw-app",
+            "score": {
+                "bp": 5200,
+                "display": "52.0",
+                "grade": "D"
+            },
+            "counts": {
+                "auditedFiles": 43,
+                "componentFiles": 15,
+                "critical": 0,
+                "warning": 3,
+                "advisory": 1,
+                "suppressed": 0,
+                "skipped": 0
+            },
+            "durationMs": 709,
+            "top10": [
+                {
+                    "ruleId": "component-bloat",
+                    "severity": "warning",
+                    "confidence": "high",
+                    "filePath": "App.tsx",
+                    "startLine": 375,
+                    "endLine": 1319,
+                    "fingerprint": "ad20965cd0960a9e",
+                    "label": "actionable"
+                },
+                {
+                    "ruleId": "high-fan-out",
+                    "severity": "warning",
+                    "confidence": "high",
+                    "filePath": "App.tsx",
+                    "startLine": 375,
+                    "endLine": 1319,
+                    "fingerprint": "786f824bba78c63b",
+                    "label": "actionable"
+                },
+                {
+                    "ruleId": "hook-soup",
+                    "severity": "warning",
+                    "confidence": "high",
+                    "filePath": "App.tsx",
+                    "startLine": 375,
+                    "endLine": 1319,
+                    "fingerprint": "266930faf4ba265c",
+                    "label": "actionable"
+                },
+                {
+                    "ruleId": "circular-dependency",
+                    "severity": "info",
+                    "confidence": "medium",
+                    "filePath": "collab/Collab.tsx",
+                    "startLine": 1,
+                    "endLine": 1,
+                    "fingerprint": "e564bd1a21fc5774",
+                    "label": "debatable"
+                }
+            ]
+        },
+        {
+            "repo": "excalidraw-pkg",
+            "score": {
+                "bp": 9246,
+                "display": "92.5",
+                "grade": "A"
+            },
+            "counts": {
+                "auditedFiles": 402,
+                "componentFiles": 167,
+                "critical": 0,
+                "warning": 2,
+                "advisory": 4,
+                "suppressed": 0,
+                "skipped": 0
+            },
+            "durationMs": 5915,
+            "top10": [
+                {
+                    "ruleId": "hook-soup",
+                    "severity": "warning",
+                    "confidence": "high",
+                    "filePath": "components/FontPicker/FontPickerList.tsx",
+                    "startLine": 63,
+                    "endLine": 606,
+                    "fingerprint": "6c95dcae178234e3",
+                    "label": "actionable"
+                },
+                {
+                    "ruleId": "component-bloat",
+                    "severity": "warning",
+                    "confidence": "high",
+                    "filePath": "components/MobileToolbar.tsx",
+                    "startLine": 49,
+                    "endLine": 376,
+                    "fingerprint": "d6e6e219318b9f37",
+                    "label": "actionable"
+                },
+                {
+                    "ruleId": "component-bloat",
+                    "severity": "warning",
+                    "confidence": "medium",
+                    "filePath": "components/ImageExportDialog.tsx",
+                    "startLine": 67,
+                    "endLine": 362,
+                    "fingerprint": "cd7a9ce14d7d0927",
+                    "label": "wrong"
+                },
+                {
+                    "ruleId": "hook-soup",
+                    "severity": "warning",
+                    "confidence": "medium",
+                    "filePath": "components/ImageExportDialog.tsx",
+                    "startLine": 67,
+                    "endLine": 362,
+                    "fingerprint": "f168729b7f3b9ced",
+                    "label": "wrong"
+                },
+                {
+                    "ruleId": "component-bloat",
+                    "severity": "warning",
+                    "confidence": "medium",
+                    "filePath": "components/LayerUI.tsx",
+                    "startLine": 158,
+                    "endLine": 745,
+                    "fingerprint": "2ecd5a8fcadb3e51",
+                    "label": "actionable"
+                },
+                {
+                    "ruleId": "component-bloat",
+                    "severity": "warning",
+                    "confidence": "medium",
+                    "filePath": "components/LibraryMenuItems.tsx",
+                    "startLine": 60,
+                    "endLine": 461,
+                    "fingerprint": "bfbbc8722383dcf2",
+                    "label": "actionable"
+                }
+            ]
+        }
+    ]
+}

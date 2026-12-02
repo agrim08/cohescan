@@ -1,0 +1,1848 @@
+﻿[
+    {
+        "repo":  "next-commerce",
+        "durationMs":  413,
+        "meta":  {
+                     "version":  "0.1.0",
+                     "scoringVersion":  "s1",
+                     "rulesetVersion":  "0.1.0",
+                     "framework":  "next-app",
+                     "configHash":  "94e95522ec64"
+                 },
+        "score":  {
+                      "bp":  10000,
+                      "display":  "100.0",
+                      "grade":  "A"
+                  },
+        "counts":  {
+                       "auditedFiles":  64,
+                       "componentFiles":  41,
+                       "critical":  0,
+                       "warning":  0,
+                       "advisory":  1,
+                       "suppressed":  0,
+                       "skipped":  0
+                   },
+        "top10":  [
+                      {
+                          "ruleId":  "circular-dependency",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "components/layout/search/filter/dropdown.tsx",
+                          "startLine":  1,
+                          "endLine":  1,
+                          "symbol":  "module-graph",
+                          "severity":  "info",
+                          "confidence":  "medium",
+                          "title":  "Type-only circular import across 3 modules",
+                          "description":  "Type-only import cycle (no runtime impact): components/layout/search/filter/dropdown.tsx \u003c-\u003e components/layout/search/filter/index.tsx \u003c-\u003e components/layout/search/filter/item.tsx.",
+                          "recommendation":  "Move shared TypeScript types into a dedicated types module if clearer layering is desired.",
+                          "metrics":  {
+                                          "cycleLength":  3,
+                                          "members":  [
+                                                          "components/layout/search/filter/dropdown.tsx",
+                                                          "components/layout/search/filter/index.tsx",
+                                                          "components/layout/search/filter/item.tsx"
+                                                      ],
+                                          "barrels":  [
+
+                                                      ],
+                                          "typeOnly":  true
+                                      },
+                          "fingerprint":  "c32f784906e7d03b"
+                      }
+                  ]
+    },
+    {
+        "repo":  "shadcn-taxonomy",
+        "durationMs":  583,
+        "meta":  {
+                     "version":  "0.1.0",
+                     "scoringVersion":  "s1",
+                     "rulesetVersion":  "0.1.0",
+                     "framework":  "next-app",
+                     "configHash":  "94e95522ec64"
+                 },
+        "score":  {
+                      "bp":  10000,
+                      "display":  "100.0",
+                      "grade":  "A"
+                  },
+        "counts":  {
+                       "auditedFiles":  114,
+                       "componentFiles":  91,
+                       "critical":  0,
+                       "warning":  0,
+                       "advisory":  0,
+                       "suppressed":  0,
+                       "skipped":  0
+                   },
+        "top10":  [
+
+                  ]
+    },
+    {
+        "repo":  "calcom",
+        "durationMs":  1551,
+        "meta":  {
+                     "version":  "0.1.0",
+                     "scoringVersion":  "s1",
+                     "rulesetVersion":  "0.1.0",
+                     "framework":  "next-app",
+                     "configHash":  "94e95522ec64"
+                 },
+        "score":  {
+                      "bp":  9355,
+                      "display":  "93.6",
+                      "grade":  "A"
+                  },
+        "counts":  {
+                       "auditedFiles":  351,
+                       "componentFiles":  223,
+                       "critical":  0,
+                       "warning":  2,
+                       "advisory":  5,
+                       "suppressed":  0,
+                       "skipped":  0
+                   },
+        "top10":  [
+                      {
+                          "ruleId":  "component-bloat",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "components/apps/btcpayserver/Setup.tsx",
+                          "startLine":  73,
+                          "endLine":  352,
+                          "symbol":  "BTCPaySetupPage",
+                          "severity":  "warning",
+                          "confidence":  "high",
+                          "title":  "Component \"BTCPaySetupPage\" mixes 3 state islands across 264 eLOC",
+                          "description":  "3 state islands: {loading}, {validating}, {keyData, updatable} (264 eLOC, 11 JSX branches).",
+                          "recommendation":  "Extract the {loading} responsibility and the {validating} responsibility into separate components or custom hooks.",
+                          "metrics":  {
+                                          "eLoc":  264,
+                                          "islandCount":  3,
+                                          "jsxBranchCount":  11,
+                                          "islands":  [
+                                                          "{loading}",
+                                                          "{validating}",
+                                                          "{keyData, updatable}"
+                                                      ]
+                                      },
+                          "fingerprint":  "f343580f456dbd89"
+                      },
+                      {
+                          "ruleId":  "component-bloat",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "components/booking/CancelBooking.tsx",
+                          "startLine":  118,
+                          "endLine":  342,
+                          "symbol":  "CancelBooking",
+                          "severity":  "warning",
+                          "confidence":  "high",
+                          "title":  "Component \"CancelBooking\" mixes 3 state islands across 203 eLOC",
+                          "description":  "3 state islands: {cancellationReason, internalNote}, {error, loading}, {acknowledgeCancellationNoShowFee} (203 eLOC, 16 JSX branches).",
+                          "recommendation":  "Extract the {cancellationReason, internalNote} responsibility and the {error, loading} responsibility into separate components or custom hooks.",
+                          "metrics":  {
+                                          "eLoc":  203,
+                                          "islandCount":  3,
+                                          "jsxBranchCount":  16,
+                                          "islands":  [
+                                                          "{cancellationReason, internalNote}",
+                                                          "{error, loading}",
+                                                          "{acknowledgeCancellationNoShowFee}"
+                                                      ]
+                                      },
+                          "fingerprint":  "950e93fd7381368f"
+                      },
+                      {
+                          "ruleId":  "component-bloat",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "components/apps/AppPage.tsx",
+                          "startLine":  66,
+                          "endLine":  515,
+                          "symbol":  "AppPage",
+                          "severity":  "warning",
+                          "confidence":  "medium",
+                          "title":  "Component \"AppPage\" mixes 2 state islands across 402 eLOC",
+                          "description":  "2 state islands: {isLoading}, {appInstalledForAllTargets, existingCredentials} (402 eLOC, 32 JSX branches).",
+                          "recommendation":  "Extract the {isLoading} responsibility and the {appInstalledForAllTargets, existingCredentials} responsibility into separate components or custom hooks.",
+                          "metrics":  {
+                                          "eLoc":  402,
+                                          "islandCount":  2,
+                                          "jsxBranchCount":  32,
+                                          "islands":  [
+                                                          "{isLoading}",
+                                                          "{appInstalledForAllTargets, existingCredentials}"
+                                                      ]
+                                      },
+                          "fingerprint":  "324b929e861f60e9"
+                      },
+                      {
+                          "ruleId":  "component-bloat",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "components/booking/BookingListItem.tsx",
+                          "startLine":  130,
+                          "endLine":  544,
+                          "symbol":  "BookingListItem",
+                          "severity":  "warning",
+                          "confidence":  "medium",
+                          "title":  "Component \"BookingListItem\" mixes 0 state islands across 383 eLOC",
+                          "description":  "Large component (383 eLOC, 33 JSX branches).",
+                          "recommendation":  "Extract cohesive sub-trees and derived logic into smaller child components.",
+                          "metrics":  {
+                                          "eLoc":  383,
+                                          "islandCount":  0,
+                                          "jsxBranchCount":  33,
+                                          "islands":  [
+
+                                                      ]
+                                      },
+                          "fingerprint":  "e16f1332a2de5281"
+                      },
+                      {
+                          "ruleId":  "component-bloat",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "components/booking/actions/BookingActionsDropdown.tsx",
+                          "startLine":  63,
+                          "endLine":  674,
+                          "symbol":  "BookingActionsDropdown",
+                          "severity":  "warning",
+                          "confidence":  "medium",
+                          "title":  "Component \"BookingActionsDropdown\" mixes 0 state islands across 560 eLOC",
+                          "description":  "Large component (560 eLOC, 24 JSX branches).",
+                          "recommendation":  "Extract cohesive sub-trees and derived logic into smaller child components.",
+                          "metrics":  {
+                                          "eLoc":  560,
+                                          "islandCount":  0,
+                                          "jsxBranchCount":  24,
+                                          "islands":  [
+
+                                                      ]
+                                      },
+                          "fingerprint":  "54f07f77d8b5069a"
+                      },
+                      {
+                          "ruleId":  "component-bloat",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "components/dialog/ReassignDialog.tsx",
+                          "startLine":  63,
+                          "endLine":  353,
+                          "symbol":  "ReassignDialog",
+                          "severity":  "warning",
+                          "confidence":  "medium",
+                          "title":  "Component \"ReassignDialog\" mixes 2 state islands across 270 eLOC",
+                          "description":  "2 state islands: {searchTerm}, {confirmationModal} (270 eLOC, 23 JSX branches).",
+                          "recommendation":  "Extract the {searchTerm} responsibility and the {confirmationModal} responsibility into separate components or custom hooks.",
+                          "metrics":  {
+                                          "eLoc":  270,
+                                          "islandCount":  2,
+                                          "jsxBranchCount":  23,
+                                          "islands":  [
+                                                          "{searchTerm}",
+                                                          "{confirmationModal}"
+                                                      ]
+                                      },
+                          "fingerprint":  "626d3ab42effcdd2"
+                      },
+                      {
+                          "ruleId":  "component-bloat",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "components/ui/UsernameAvailability/PremiumTextfield.tsx",
+                          "startLine":  55,
+                          "endLine":  335,
+                          "symbol":  "PremiumTextfield",
+                          "severity":  "warning",
+                          "confidence":  "medium",
+                          "title":  "Component \"PremiumTextfield\" mixes 2 state islands across 259 eLOC",
+                          "description":  "2 state islands: {isInputUsernamePremium, markAsError, usernameIsAvailable}, {openDialogSaveUsername} (259 eLOC, 18 JSX branches).",
+                          "recommendation":  "Extract the {isInputUsernamePremium, markAsError, usernameIsAvailable} responsibility and the {openDialogSaveUsername} responsibility into separate components or custom hooks.",
+                          "metrics":  {
+                                          "eLoc":  259,
+                                          "islandCount":  2,
+                                          "jsxBranchCount":  18,
+                                          "islands":  [
+                                                          "{isInputUsernamePremium, markAsError, usernameIsAvailable}",
+                                                          "{openDialogSaveUsername}"
+                                                      ]
+                                      },
+                          "fingerprint":  "c40481f4d4c4ba7d"
+                      }
+                  ]
+    },
+    {
+        "repo":  "dubinc",
+        "durationMs":  3047,
+        "meta":  {
+                     "version":  "0.1.0",
+                     "scoringVersion":  "s1",
+                     "rulesetVersion":  "0.1.0",
+                     "framework":  "next-app",
+                     "configHash":  "94e95522ec64"
+                 },
+        "score":  {
+                      "bp":  8316,
+                      "display":  "83.2",
+                      "grade":  "B"
+                  },
+        "counts":  {
+                       "auditedFiles":  1043,
+                       "componentFiles":  203,
+                       "critical":  0,
+                       "warning":  5,
+                       "advisory":  6,
+                       "suppressed":  0,
+                       "skipped":  0
+                   },
+        "top10":  [
+                      {
+                          "ruleId":  "component-bloat",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "app/app.dub.co/(dashboard)/[slug]/(ee)/settings/domains/page-client.tsx",
+                          "startLine":  36,
+                          "endLine":  294,
+                          "symbol":  "CustomDomains",
+                          "severity":  "warning",
+                          "confidence":  "high",
+                          "title":  "Component \"CustomDomains\" mixes 4 state islands across 243 eLOC",
+                          "description":  "4 state islands: {openPopover}, {AddEditDomainModal}, {RegisterDomainModal}, {RegisterDomainSuccessModal} (243 eLOC, 14 JSX branches).",
+                          "recommendation":  "Extract the {openPopover} responsibility and the {AddEditDomainModal} responsibility into separate components or custom hooks.",
+                          "metrics":  {
+                                          "eLoc":  243,
+                                          "islandCount":  4,
+                                          "jsxBranchCount":  14,
+                                          "islands":  [
+                                                          "{openPopover}",
+                                                          "{AddEditDomainModal}",
+                                                          "{RegisterDomainModal}",
+                                                          "{RegisterDomainSuccessModal}"
+                                                      ]
+                                      },
+                          "fingerprint":  "10ed5d422246e758"
+                      },
+                      {
+                          "ruleId":  "component-bloat",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "app/app.dub.co/(dashboard)/[slug]/(ee)/settings/security/saml.tsx",
+                          "startLine":  23,
+                          "endLine":  249,
+                          "symbol":  "SAML",
+                          "severity":  "warning",
+                          "confidence":  "high",
+                          "title":  "Component \"SAML\" mixes 3 state islands across 213 eLOC",
+                          "description":  "3 state islands: {SAMLModal}, {RemoveSAMLModal, openPopover}, {workspaceData} (213 eLOC, 9 JSX branches).",
+                          "recommendation":  "Extract the {SAMLModal} responsibility and the {RemoveSAMLModal, openPopover} responsibility into separate components or custom hooks.",
+                          "metrics":  {
+                                          "eLoc":  213,
+                                          "islandCount":  3,
+                                          "jsxBranchCount":  9,
+                                          "islands":  [
+                                                          "{SAMLModal}",
+                                                          "{RemoveSAMLModal, openPopover}",
+                                                          "{workspaceData}"
+                                                      ]
+                                      },
+                          "fingerprint":  "6de9b99eb9e9e371"
+                      },
+                      {
+                          "ruleId":  "component-bloat",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "app/app.dub.co/(dashboard)/[slug]/(ee)/settings/tracking/site-visit-tracking-field.tsx",
+                          "startLine":  30,
+                          "endLine":  270,
+                          "symbol":  "SiteVisitTrackingField",
+                          "severity":  "warning",
+                          "confidence":  "high",
+                          "title":  "Component \"SiteVisitTrackingField\" mixes 3 state islands across 225 eLOC",
+                          "description":  "3 state islands: {shouldAnimateHeight}, {refreshingSitemapUrl}, {AddSitemapModal} (225 eLOC, 9 JSX branches).",
+                          "recommendation":  "Extract the {shouldAnimateHeight} responsibility and the {refreshingSitemapUrl} responsibility into separate components or custom hooks.",
+                          "metrics":  {
+                                          "eLoc":  225,
+                                          "islandCount":  3,
+                                          "jsxBranchCount":  9,
+                                          "islands":  [
+                                                          "{shouldAnimateHeight}",
+                                                          "{refreshingSitemapUrl}",
+                                                          "{AddSitemapModal}"
+                                                      ]
+                                      },
+                          "fingerprint":  "d4427f7a53cfcdd0"
+                      },
+                      {
+                          "ruleId":  "component-bloat",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "app/app.dub.co/(dashboard)/[slug]/links/tags/tag-card.tsx",
+                          "startLine":  32,
+                          "endLine":  222,
+                          "symbol":  "TagCard",
+                          "severity":  "warning",
+                          "confidence":  "high",
+                          "title":  "Component \"TagCard\" mixes 3 state islands across 176 eLOC",
+                          "description":  "3 state islands: {processing}, {AddEditTagModal}, {copiedTagId} (176 eLOC, 8 JSX branches).",
+                          "recommendation":  "Extract the {processing} responsibility and the {AddEditTagModal} responsibility into separate components or custom hooks.",
+                          "metrics":  {
+                                          "eLoc":  176,
+                                          "islandCount":  3,
+                                          "jsxBranchCount":  8,
+                                          "islands":  [
+                                                          "{processing}",
+                                                          "{AddEditTagModal}",
+                                                          "{copiedTagId}"
+                                                      ]
+                                      },
+                          "fingerprint":  "965da41d9362c1b9"
+                      },
+                      {
+                          "ruleId":  "hook-soup",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "lib/integrations/google-ads/ui/settings.tsx",
+                          "startLine":  72,
+                          "endLine":  343,
+                          "symbol":  "GoogleAdsSettings",
+                          "severity":  "warning",
+                          "confidence":  "high",
+                          "title":  "Component \"GoogleAdsSettings\" bundles 4 effects across 1 state islands",
+                          "description":  "4 effect hooks touch disjoint state/prop sets across 4 primitive hooks.",
+                          "recommendation":  "Group each independent effect and its state bindings into a dedicated custom hook (e.g. useXxx) or split the component.",
+                          "metrics":  {
+                                          "effectCount":  4,
+                                          "primitiveHookCount":  4,
+                                          "islandCount":  1,
+                                          "disjointEffects":  true
+                                      },
+                          "fingerprint":  "c4a80564b94ccdcd"
+                      },
+                      {
+                          "ruleId":  "component-bloat",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "app/app.dub.co/(dashboard)/[slug]/(ee)/settings/billing/plan-usage.tsx",
+                          "startLine":  50,
+                          "endLine":  409,
+                          "symbol":  "PlanUsage",
+                          "severity":  "warning",
+                          "confidence":  "medium",
+                          "title":  "Component \"PlanUsage\" mixes 2 state islands across 343 eLOC",
+                          "description":  "2 state islands: {StartPaidPlanModal}, {confirmModal} (343 eLOC, 21 JSX branches).",
+                          "recommendation":  "Extract the {StartPaidPlanModal} responsibility and the {confirmModal} responsibility into separate components or custom hooks.",
+                          "metrics":  {
+                                          "eLoc":  343,
+                                          "islandCount":  2,
+                                          "jsxBranchCount":  21,
+                                          "islands":  [
+                                                          "{StartPaidPlanModal}",
+                                                          "{confirmModal}"
+                                                      ]
+                                      },
+                          "fingerprint":  "d16848515adc04eb"
+                      },
+                      {
+                          "ruleId":  "component-bloat",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "app/app.dub.co/(dashboard)/[slug]/(ee)/settings/billing/upgrade/page.tsx",
+                          "startLine":  56,
+                          "endLine":  394,
+                          "symbol":  "WorkspaceBillingUpgradePage",
+                          "severity":  "warning",
+                          "confidence":  "medium",
+                          "title":  "Component \"WorkspaceBillingUpgradePage\" mixes 2 state islands across 310 eLOC",
+                          "description":  "2 state islands: {mobilePlanIndex}, {eventsUsage, linksUsage} (310 eLOC, 30 JSX branches).",
+                          "recommendation":  "Extract the {mobilePlanIndex} responsibility and the {eventsUsage, linksUsage} responsibility into separate components or custom hooks.",
+                          "metrics":  {
+                                          "eLoc":  310,
+                                          "islandCount":  2,
+                                          "jsxBranchCount":  30,
+                                          "islands":  [
+                                                          "{mobilePlanIndex}",
+                                                          "{eventsUsage, linksUsage}"
+                                                      ]
+                                      },
+                          "fingerprint":  "75a461aa6b1c47d3"
+                      },
+                      {
+                          "ruleId":  "component-bloat",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "app/app.dub.co/(dashboard)/[slug]/(ee)/settings/billing/usage-chart.tsx",
+                          "startLine":  64,
+                          "endLine":  588,
+                          "symbol":  "UsageChart",
+                          "severity":  "warning",
+                          "confidence":  "medium",
+                          "title":  "Component \"UsageChart\" mixes 2 state islands across 476 eLOC",
+                          "description":  "2 state islands: {hoveredDate}, {showGroupsModal} (476 eLOC, 24 JSX branches).",
+                          "recommendation":  "Extract the {hoveredDate} responsibility and the {showGroupsModal} responsibility into separate components or custom hooks.",
+                          "metrics":  {
+                                          "eLoc":  476,
+                                          "islandCount":  2,
+                                          "jsxBranchCount":  24,
+                                          "islands":  [
+                                                          "{hoveredDate}",
+                                                          "{showGroupsModal}"
+                                                      ]
+                                      },
+                          "fingerprint":  "86c49c1d0bb244d3"
+                      },
+                      {
+                          "ruleId":  "component-bloat",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "app/app.dub.co/(dashboard)/[slug]/(ee)/settings/integrations/[integrationSlug]/page-client.tsx",
+                          "startLine":  73,
+                          "endLine":  484,
+                          "symbol":  "IntegrationPageClient",
+                          "severity":  "warning",
+                          "confidence":  "medium",
+                          "title":  "Component \"IntegrationPageClient\" mixes 2 state islands across 388 eLOC",
+                          "description":  "2 state islands: {openPopover}, {UninstallIntegrationModal} (388 eLOC, 25 JSX branches).",
+                          "recommendation":  "Extract the {openPopover} responsibility and the {UninstallIntegrationModal} responsibility into separate components or custom hooks.",
+                          "metrics":  {
+                                          "eLoc":  388,
+                                          "islandCount":  2,
+                                          "jsxBranchCount":  25,
+                                          "islands":  [
+                                                          "{openPopover}",
+                                                          "{UninstallIntegrationModal}"
+                                                      ]
+                                      },
+                          "fingerprint":  "764108f1389008af"
+                      },
+                      {
+                          "ruleId":  "component-bloat",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "app/app.dub.co/(dashboard)/[slug]/(ee)/settings/members/page.tsx",
+                          "startLine":  54,
+                          "endLine":  387,
+                          "symbol":  "WorkspaceMembersPage",
+                          "severity":  "warning",
+                          "confidence":  "medium",
+                          "title":  "Component \"WorkspaceMembersPage\" mixes 2 state islands across 308 eLOC",
+                          "description":  "2 state islands: {InviteWorkspaceUserModal}, {InviteCodeModal} (308 eLOC, 10 JSX branches).",
+                          "recommendation":  "Extract the {InviteWorkspaceUserModal} responsibility and the {InviteCodeModal} responsibility into separate components or custom hooks.",
+                          "metrics":  {
+                                          "eLoc":  308,
+                                          "islandCount":  2,
+                                          "jsxBranchCount":  10,
+                                          "islands":  [
+                                                          "{InviteWorkspaceUserModal}",
+                                                          "{InviteCodeModal}"
+                                                      ]
+                                      },
+                          "fingerprint":  "ebb1f755344ea1b3"
+                      }
+                  ]
+    },
+    {
+        "repo":  "documenso",
+        "durationMs":  3441,
+        "meta":  {
+                     "version":  "0.1.0",
+                     "scoringVersion":  "s1",
+                     "rulesetVersion":  "0.1.0",
+                     "framework":  "vite",
+                     "configHash":  "7691448f0d8f"
+                 },
+        "score":  {
+                      "bp":  6253,
+                      "display":  "62.5",
+                      "grade":  "C"
+                  },
+        "counts":  {
+                       "auditedFiles":  606,
+                       "componentFiles":  528,
+                       "critical":  2,
+                       "warning":  19,
+                       "advisory":  23,
+                       "suppressed":  0,
+                       "skipped":  0
+                   },
+        "top10":  [
+                      {
+                          "ruleId":  "circular-dependency",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "app/components/dialogs/organisation-create-dialog.tsx",
+                          "startLine":  1,
+                          "endLine":  1,
+                          "symbol":  "module-graph",
+                          "severity":  "critical",
+                          "confidence":  "high",
+                          "title":  "Circular dependency across 2 modules",
+                          "description":  "Runtime import cycle: app/components/dialogs/organisation-create-dialog.tsx \u003c-\u003e app/components/general/billing-plans.tsx.",
+                          "recommendation":  "Break the cycle by extracting shared code out of app/components/dialogs/organisation-create-dialog.tsx and app/components/general/billing-plans.tsx.",
+                          "metrics":  {
+                                          "cycleLength":  2,
+                                          "members":  [
+                                                          "app/components/dialogs/organisation-create-dialog.tsx",
+                                                          "app/components/general/billing-plans.tsx"
+                                                      ],
+                                          "barrels":  [
+
+                                                      ],
+                                          "typeOnly":  false
+                                      },
+                          "fingerprint":  "92d27d423ba5ce80"
+                      },
+                      {
+                          "ruleId":  "circular-dependency",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "app/components/general/document-signing/document-signing-auth-2fa.tsx",
+                          "startLine":  1,
+                          "endLine":  1,
+                          "symbol":  "module-graph",
+                          "severity":  "critical",
+                          "confidence":  "high",
+                          "title":  "Circular dependency across 6 modules",
+                          "description":  "Runtime import cycle: app/components/general/document-signing/document-signing-auth-2fa.tsx \u003c-\u003e app/components/general/document-signing/document-signing-auth-account.tsx \u003c-\u003e app/components/general/document-signing/document-signing-auth-dialog.tsx \u003c-\u003e app/components/general/document-signing/document-signing-auth-passkey.tsx \u003c-\u003e app/components/general/document-signing/document-signing-auth-password.tsx \u003c-\u003e app/components/general/document-signing/document-signing-auth-provider.tsx.",
+                          "recommendation":  "Break the cycle by extracting shared code out of app/components/general/document-signing/document-signing-auth-2fa.tsx and app/components/general/document-signing/document-signing-auth-account.tsx.",
+                          "metrics":  {
+                                          "cycleLength":  6,
+                                          "members":  [
+                                                          "app/components/general/document-signing/document-signing-auth-2fa.tsx",
+                                                          "app/components/general/document-signing/document-signing-auth-account.tsx",
+                                                          "app/components/general/document-signing/document-signing-auth-dialog.tsx",
+                                                          "app/components/general/document-signing/document-signing-auth-passkey.tsx",
+                                                          "app/components/general/document-signing/document-signing-auth-password.tsx",
+                                                          "app/components/general/document-signing/document-signing-auth-provider.tsx"
+                                                      ],
+                                          "barrels":  [
+
+                                                      ],
+                                          "typeOnly":  false
+                                      },
+                          "fingerprint":  "509d238aac226259"
+                      },
+                      {
+                          "ruleId":  "hook-soup",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "app/components/embed/authoring/configure-fields-view.tsx",
+                          "startLine":  51,
+                          "endLine":  657,
+                          "symbol":  "ConfigureFieldsView",
+                          "severity":  "warning",
+                          "confidence":  "high",
+                          "title":  "Component \"ConfigureFieldsView\" bundles 4 effects across 2 state islands",
+                          "description":  "4 effect hooks touch disjoint state/prop sets across 15 primitive hooks.",
+                          "recommendation":  "Group each independent effect and its state bindings into a dedicated custom hook (e.g. useXxx) or split the component.",
+                          "metrics":  {
+                                          "effectCount":  4,
+                                          "primitiveHookCount":  15,
+                                          "islandCount":  2,
+                                          "disjointEffects":  true
+                                      },
+                          "fingerprint":  "10840180ea152ce9"
+                      },
+                      {
+                          "ruleId":  "component-bloat",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "app/components/embed/embed-document-signing-page-v1.tsx",
+                          "startLine":  66,
+                          "endLine":  618,
+                          "symbol":  "EmbedSignDocumentV1ClientPage",
+                          "severity":  "warning",
+                          "confidence":  "high",
+                          "title":  "Component \"EmbedSignDocumentV1ClientPage\" mixes 3 state islands across 474 eLOC",
+                          "description":  "3 state islands: {allowDocumentRejection, fullName, hasDocumentLoaded, hasFinishedInit, isEmailLocked, isNameLocked}, {hasCompletedDocument, hasRejectedDocument, isExpanded, showPendingFieldTooltip}, {selectedSignerId} (474 eLOC, 30 JSX branches).",
+                          "recommendation":  "Extract the {allowDocumentRejection, fullName, hasDocumentLoaded, hasFinishedInit, isEmailLocked, isNameLocked} responsibility and the {hasCompletedDocument, hasRejectedDocument, isExpanded, showPendingFieldTooltip} responsibility into separate components or custom hooks.",
+                          "metrics":  {
+                                          "eLoc":  474,
+                                          "islandCount":  3,
+                                          "jsxBranchCount":  30,
+                                          "islands":  [
+                                                          "{allowDocumentRejection, fullName, hasDocumentLoaded, hasFinishedInit, isEmailLocked, isNameLocked}",
+                                                          "{hasCompletedDocument, hasRejectedDocument, isExpanded, showPendingFieldTooltip}",
+                                                          "{selectedSignerId}"
+                                                      ]
+                                      },
+                          "fingerprint":  "b1c2e5ecfc082622"
+                      },
+                      {
+                          "ruleId":  "hook-soup",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "app/components/embed/embed-document-signing-page-v2.tsx",
+                          "startLine":  26,
+                          "endLine":  290,
+                          "symbol":  "EmbedSignDocumentV2ClientPage",
+                          "severity":  "warning",
+                          "confidence":  "high",
+                          "title":  "Component \"EmbedSignDocumentV2ClientPage\" bundles 4 effects across 1 state islands",
+                          "description":  "4 effect hooks touch disjoint state/prop sets across 11 primitive hooks.",
+                          "recommendation":  "Group each independent effect and its state bindings into a dedicated custom hook (e.g. useXxx) or split the component.",
+                          "metrics":  {
+                                          "effectCount":  4,
+                                          "primitiveHookCount":  11,
+                                          "islandCount":  1,
+                                          "disjointEffects":  true
+                                      },
+                          "fingerprint":  "c6e362e95a581103"
+                      },
+                      {
+                          "ruleId":  "component-bloat",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "app/components/embed/multisign/multi-sign-document-signing-view.tsx",
+                          "startLine":  49,
+                          "endLine":  411,
+                          "symbol":  "MultiSignDocumentSigningView",
+                          "severity":  "warning",
+                          "confidence":  "high",
+                          "title":  "Component \"MultiSignDocumentSigningView\" mixes 4 state islands across 312 eLOC",
+                          "description":  "4 state islands: {fullName}, {hasDocumentLoaded}, {isExpanded, showPendingFieldTooltip}, {isSubmitting} (312 eLOC, 16 JSX branches).",
+                          "recommendation":  "Extract the {fullName} responsibility and the {hasDocumentLoaded} responsibility into separate components or custom hooks.",
+                          "metrics":  {
+                                          "eLoc":  312,
+                                          "islandCount":  4,
+                                          "jsxBranchCount":  16,
+                                          "islands":  [
+                                                          "{fullName}",
+                                                          "{hasDocumentLoaded}",
+                                                          "{isExpanded, showPendingFieldTooltip}",
+                                                          "{isSubmitting}"
+                                                      ]
+                                      },
+                          "fingerprint":  "4a5d22f9ac8b66e1"
+                      },
+                      {
+                          "ruleId":  "component-bloat",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "app/components/forms/signin.tsx",
+                          "startLine":  75,
+                          "endLine":  562,
+                          "symbol":  "SignInForm",
+                          "severity":  "warning",
+                          "confidence":  "high",
+                          "title":  "Component \"SignInForm\" mixes 3 state islands across 412 eLOC",
+                          "description":  "3 state islands: {isTwoFactorAuthenticationDialogOpen}, {twoFactorAuthenticationMethod}, {isPasskeyLoading} (412 eLOC, 19 JSX branches).",
+                          "recommendation":  "Extract the {isTwoFactorAuthenticationDialogOpen} responsibility and the {twoFactorAuthenticationMethod} responsibility into separate components or custom hooks.",
+                          "metrics":  {
+                                          "eLoc":  412,
+                                          "islandCount":  3,
+                                          "jsxBranchCount":  19,
+                                          "islands":  [
+                                                          "{isTwoFactorAuthenticationDialogOpen}",
+                                                          "{twoFactorAuthenticationMethod}",
+                                                          "{isPasskeyLoading}"
+                                                      ]
+                                      },
+                          "fingerprint":  "1b277720877d8b91"
+                      },
+                      {
+                          "ruleId":  "component-bloat",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "app/components/general/direct-template/direct-template-signing-form.tsx",
+                          "startLine":  71,
+                          "endLine":  432,
+                          "symbol":  "DirectTemplateSigningForm",
+                          "severity":  "warning",
+                          "confidence":  "high",
+                          "title":  "Component \"DirectTemplateSigningForm\" mixes 3 state islands across 318 eLOC",
+                          "description":  "3 state islands: {fullName}, {localFields}, {isSubmitting, validateUninsertedFields} (318 eLOC, 12 JSX branches).",
+                          "recommendation":  "Extract the {fullName} responsibility and the {localFields} responsibility into separate components or custom hooks.",
+                          "metrics":  {
+                                          "eLoc":  318,
+                                          "islandCount":  3,
+                                          "jsxBranchCount":  12,
+                                          "islands":  [
+                                                          "{fullName}",
+                                                          "{localFields}",
+                                                          "{isSubmitting, validateUninsertedFields}"
+                                                      ]
+                                      },
+                          "fingerprint":  "b4400bce9d2688bc"
+                      },
+                      {
+                          "ruleId":  "component-bloat",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "app/components/general/document-signing/document-signing-form.tsx",
+                          "startLine":  52,
+                          "endLine":  313,
+                          "symbol":  "DocumentSigningForm",
+                          "severity":  "warning",
+                          "confidence":  "high",
+                          "title":  "Component \"DocumentSigningForm\" mixes 3 state islands across 233 eLOC",
+                          "description":  "3 state islands: {fullName}, {validateUninsertedFields}, {isAssistantSubmitting, isConfirmationDialogOpen} (233 eLOC, 13 JSX branches).",
+                          "recommendation":  "Extract the {fullName} responsibility and the {validateUninsertedFields} responsibility into separate components or custom hooks.",
+                          "metrics":  {
+                                          "eLoc":  233,
+                                          "islandCount":  3,
+                                          "jsxBranchCount":  13,
+                                          "islands":  [
+                                                          "{fullName}",
+                                                          "{validateUninsertedFields}",
+                                                          "{isAssistantSubmitting, isConfirmationDialogOpen}"
+                                                      ]
+                                      },
+                          "fingerprint":  "0153e6958ca6508f"
+                      },
+                      {
+                          "ruleId":  "high-fan-out",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "app/components/general/document-signing/document-signing-page-view-v1.tsx",
+                          "startLine":  76,
+                          "endLine":  438,
+                          "symbol":  "DocumentSigningPageViewV1",
+                          "severity":  "warning",
+                          "confidence":  "high",
+                          "title":  "Module \"app/components/general/document-signing/document-signing-page-view-v1.tsx\" imports 18 local modules",
+                          "description":  "Imports 18 distinct local project modules (threshold: 15).",
+                          "recommendation":  "Split orchestration responsibilities or introduce a cohesive feature facade to reduce local coupling.",
+                          "metrics":  {
+                                          "localImportCount":  18,
+                                          "threshold":  15,
+                                          "hasComponent":  true
+                                      },
+                          "fingerprint":  "1741a16072bae3af"
+                      }
+                  ]
+    },
+    {
+        "repo":  "formbricks",
+        "durationMs":  4719,
+        "meta":  {
+                     "version":  "0.1.0",
+                     "scoringVersion":  "s1",
+                     "rulesetVersion":  "0.1.0",
+                     "framework":  "next-app",
+                     "configHash":  "94e95522ec64"
+                 },
+        "score":  {
+                      "bp":  8982,
+                      "display":  "89.8",
+                      "grade":  "B"
+                  },
+        "counts":  {
+                       "auditedFiles":  1484,
+                       "componentFiles":  212,
+                       "critical":  0,
+                       "warning":  4,
+                       "advisory":  6,
+                       "suppressed":  0,
+                       "skipped":  0
+                   },
+        "top10":  [
+                      {
+                          "ruleId":  "component-bloat",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "app/(app)/workspaces/[workspaceId]/components/MainNavigation.tsx",
+                          "startLine":  133,
+                          "endLine":  661,
+                          "symbol":  "MainNavigation",
+                          "severity":  "warning",
+                          "confidence":  "high",
+                          "title":  "Component \"MainNavigation\" mixes 4 state islands across 480 eLOC",
+                          "description":  "4 state islands: {isCollapsed, isTextVisible}, {isWorkspaceDropdownOpen}, {isOrganizationDropdownOpen}, {openCreateWorkspaceModal, openWorkspaceLimitModal} (480 eLOC, 24 JSX branches).",
+                          "recommendation":  "Extract the {isCollapsed, isTextVisible} responsibility and the {isWorkspaceDropdownOpen} responsibility into separate components or custom hooks.",
+                          "metrics":  {
+                                          "eLoc":  480,
+                                          "islandCount":  4,
+                                          "jsxBranchCount":  24,
+                                          "islands":  [
+                                                          "{isCollapsed, isTextVisible}",
+                                                          "{isWorkspaceDropdownOpen}",
+                                                          "{isOrganizationDropdownOpen}",
+                                                          "{openCreateWorkspaceModal, openWorkspaceLimitModal}"
+                                                      ]
+                                      },
+                          "fingerprint":  "68dc66d9836a670d"
+                      },
+                      {
+                          "ruleId":  "hook-soup",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "app/(app)/workspaces/[workspaceId]/components/MainNavigation.tsx",
+                          "startLine":  133,
+                          "endLine":  661,
+                          "symbol":  "MainNavigation",
+                          "severity":  "warning",
+                          "confidence":  "high",
+                          "title":  "Component \"MainNavigation\" bundles 4 effects across 4 state islands",
+                          "description":  "4 effect hooks touch disjoint state/prop sets across 10 primitive hooks.",
+                          "recommendation":  "Group each independent effect and its state bindings into a dedicated custom hook (e.g. useXxx) or split the component.",
+                          "metrics":  {
+                                          "effectCount":  4,
+                                          "primitiveHookCount":  10,
+                                          "islandCount":  4,
+                                          "disjointEffects":  true
+                                      },
+                          "fingerprint":  "d4e2d29b44853af1"
+                      },
+                      {
+                          "ruleId":  "component-bloat",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "app/(app)/workspaces/[workspaceId]/settings/workspace/integrations/airtable/components/AddIntegrationModal.tsx",
+                          "startLine":  183,
+                          "endLine":  490,
+                          "symbol":  "AddIntegrationModal",
+                          "severity":  "warning",
+                          "confidence":  "high",
+                          "title":  "Component \"AddIntegrationModal\" mixes 3 state islands across 283 eLOC",
+                          "description":  "3 state islands: {tables}, {isLoading}, {handleSubmit, includeContactAttributes, includeCreatedAt, includeHiddenFields, includeMetadata} (283 eLOC, 7 JSX branches).",
+                          "recommendation":  "Extract the {tables} responsibility and the {isLoading} responsibility into separate components or custom hooks.",
+                          "metrics":  {
+                                          "eLoc":  283,
+                                          "islandCount":  3,
+                                          "jsxBranchCount":  7,
+                                          "islands":  [
+                                                          "{tables}",
+                                                          "{isLoading}",
+                                                          "{handleSubmit, includeContactAttributes, includeCreatedAt, includeHiddenFields, includeMetadata}"
+                                                      ]
+                                      },
+                          "fingerprint":  "cac43f5794a8c668"
+                      },
+                      {
+                          "ruleId":  "component-bloat",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/summary/components/shareEmbedModal/anonymous-links-tab.tsx",
+                          "startLine":  32,
+                          "endLine":  415,
+                          "symbol":  "AnonymousLinksTab",
+                          "severity":  "warning",
+                          "confidence":  "high",
+                          "title":  "Component \"AnonymousLinksTab\" mixes 3 state islands across 339 eLOC",
+                          "description":  "3 state islands: {disableLinkModal, isMultiUseLink, isSingleUseLink, singleUseEncryption}, {numberOfLinks}, {customSingleUseId} (339 eLOC, 6 JSX branches).",
+                          "recommendation":  "Extract the {disableLinkModal, isMultiUseLink, isSingleUseLink, singleUseEncryption} responsibility and the {numberOfLinks} responsibility into separate components or custom hooks.",
+                          "metrics":  {
+                                          "eLoc":  339,
+                                          "islandCount":  3,
+                                          "jsxBranchCount":  6,
+                                          "islands":  [
+                                                          "{disableLinkModal, isMultiUseLink, isSingleUseLink, singleUseEncryption}",
+                                                          "{numberOfLinks}",
+                                                          "{customSingleUseId}"
+                                                      ]
+                                      },
+                          "fingerprint":  "84e08e1b2ac9410c"
+                      },
+                      {
+                          "ruleId":  "component-bloat",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "app/(app)/workspaces/[workspaceId]/settings/workspace/integrations/google-sheets/components/AddIntegrationModal.tsx",
+                          "startLine":  65,
+                          "endLine":  382,
+                          "symbol":  "AddIntegrationModal",
+                          "severity":  "warning",
+                          "confidence":  "medium",
+                          "title":  "Component \"AddIntegrationModal\" mixes 2 state islands across 299 eLOC",
+                          "description":  "2 state islands: {includeContactAttributes, includeCreatedAt, includeHiddenFields, includeMetadata, includeVariables, isLinkingSheet, loadedFrom, selectedElements, selectedSurvey, spreadsheetUrl}, {isDeleting} (299 eLOC, 4 JSX branches).",
+                          "recommendation":  "Extract the {includeContactAttributes, includeCreatedAt, includeHiddenFields, includeMetadata, includeVariables, isLinkingSheet, loadedFrom, selectedElements, selectedSurvey, spreadsheetUrl} responsibility and the {isDeleting} responsibility into separate components or custom hooks.",
+                          "metrics":  {
+                                          "eLoc":  299,
+                                          "islandCount":  2,
+                                          "jsxBranchCount":  4,
+                                          "islands":  [
+                                                          "{includeContactAttributes, includeCreatedAt, includeHiddenFields, includeMetadata, includeVariables, isLinkingSheet, loadedFrom, selectedElements, selectedSurvey, spreadsheetUrl}",
+                                                          "{isDeleting}"
+                                                      ]
+                                      },
+                          "fingerprint":  "eb5e6daeac6bc642"
+                      },
+                      {
+                          "ruleId":  "component-bloat",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "app/(app)/workspaces/[workspaceId]/settings/workspace/integrations/notion/components/AddIntegrationModal.tsx",
+                          "startLine":  69,
+                          "endLine":  437,
+                          "symbol":  "AddIntegrationModal",
+                          "severity":  "warning",
+                          "confidence":  "medium",
+                          "title":  "Component \"AddIntegrationModal\" mixes 2 state islands across 327 eLOC",
+                          "description":  "2 state islands: {isLinkingDatabase, mapping, selectedDatabase, selectedSurvey}, {isDeleting} (327 eLOC, 8 JSX branches).",
+                          "recommendation":  "Extract the {isLinkingDatabase, mapping, selectedDatabase, selectedSurvey} responsibility and the {isDeleting} responsibility into separate components or custom hooks.",
+                          "metrics":  {
+                                          "eLoc":  327,
+                                          "islandCount":  2,
+                                          "jsxBranchCount":  8,
+                                          "islands":  [
+                                                          "{isLinkingDatabase, mapping, selectedDatabase, selectedSurvey}",
+                                                          "{isDeleting}"
+                                                      ]
+                                      },
+                          "fingerprint":  "5100e51b0a87a49c"
+                      },
+                      {
+                          "ruleId":  "component-bloat",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "app/(app)/workspaces/[workspaceId]/settings/workspace/integrations/slack/components/AddChannelMappingModal.tsx",
+                          "startLine":  52,
+                          "endLine":  365,
+                          "symbol":  "AddChannelMappingModal",
+                          "severity":  "warning",
+                          "confidence":  "medium",
+                          "title":  "Component \"AddChannelMappingModal\" mixes 2 state islands across 297 eLOC",
+                          "description":  "2 state islands: {includeContactAttributes, includeCreatedAt, includeHiddenFields, includeMetadata, includeVariables, isLinkingChannel, loadedFrom, selectedChannel, selectedElements, selectedSurvey}, {isDeleting} (297 eLOC, 7 JSX branches).",
+                          "recommendation":  "Extract the {includeContactAttributes, includeCreatedAt, includeHiddenFields, includeMetadata, includeVariables, isLinkingChannel, loadedFrom, selectedChannel, selectedElements, selectedSurvey} responsibility and the {isDeleting} responsibility into separate components or custom hooks.",
+                          "metrics":  {
+                                          "eLoc":  297,
+                                          "islandCount":  2,
+                                          "jsxBranchCount":  7,
+                                          "islands":  [
+                                                          "{includeContactAttributes, includeCreatedAt, includeHiddenFields, includeMetadata, includeVariables, isLinkingChannel, loadedFrom, selectedChannel, selectedElements, selectedSurvey}",
+                                                          "{isDeleting}"
+                                                      ]
+                                      },
+                          "fingerprint":  "56c2ba3b4aab268d"
+                      },
+                      {
+                          "ruleId":  "component-bloat",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/components/export-modal.tsx",
+                          "startLine":  340,
+                          "endLine":  648,
+                          "symbol":  "ExportModalBody",
+                          "severity":  "warning",
+                          "confidence":  "medium",
+                          "title":  "Component \"ExportModalBody\" mixes 2 state islands across 288 eLOC",
+                          "description":  "2 state islands: {options}, {advancedOpen} (288 eLOC, 23 JSX branches).",
+                          "recommendation":  "Extract the {options} responsibility and the {advancedOpen} responsibility into separate components or custom hooks.",
+                          "metrics":  {
+                                          "eLoc":  288,
+                                          "islandCount":  2,
+                                          "jsxBranchCount":  23,
+                                          "islands":  [
+                                                          "{options}",
+                                                          "{advancedOpen}"
+                                                      ]
+                                      },
+                          "fingerprint":  "1ccc36ad58cb5b50"
+                      },
+                      {
+                          "ruleId":  "hook-soup",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/summary/components/SummaryPage.tsx",
+                          "startLine":  55,
+                          "endLine":  244,
+                          "symbol":  "SummaryPage",
+                          "severity":  "warning",
+                          "confidence":  "medium",
+                          "title":  "Component \"SummaryPage\" bundles 3 effects across 2 state islands",
+                          "description":  "10 primitive hooks span 2 independent state islands.",
+                          "recommendation":  "Group each independent effect and its state bindings into a dedicated custom hook (e.g. useXxx) or split the component.",
+                          "metrics":  {
+                                          "effectCount":  3,
+                                          "primitiveHookCount":  10,
+                                          "islandCount":  2,
+                                          "disjointEffects":  true
+                                      },
+                          "fingerprint":  "12af47d9faf8cbf3"
+                      },
+                      {
+                          "ruleId":  "component-bloat",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/summary/components/SurveyAnalysisCTA.tsx",
+                          "startLine":  49,
+                          "endLine":  351,
+                          "symbol":  "SurveyAnalysisCTA",
+                          "severity":  "warning",
+                          "confidence":  "medium",
+                          "title":  "Component \"SurveyAnalysisCTA\" mixes 2 state islands across 269 eLOC",
+                          "description":  "2 state islands: {isCautionDialogOpen, isGeneratingExamples, isRefreshing, isResetModalOpen, isResetting, loading}, {modalState, syncedShareParam} (269 eLOC, 10 JSX branches).",
+                          "recommendation":  "Extract the {isCautionDialogOpen, isGeneratingExamples, isRefreshing, isResetModalOpen, isResetting, loading} responsibility and the {modalState, syncedShareParam} responsibility into separate components or custom hooks.",
+                          "metrics":  {
+                                          "eLoc":  269,
+                                          "islandCount":  2,
+                                          "jsxBranchCount":  10,
+                                          "islands":  [
+                                                          "{isCautionDialogOpen, isGeneratingExamples, isRefreshing, isResetModalOpen, isResetting, loading}",
+                                                          "{modalState, syncedShareParam}"
+                                                      ]
+                                      },
+                          "fingerprint":  "a38a4fc0b2405948"
+                      }
+                  ]
+    },
+    {
+        "repo":  "mckay-chatbot-ui",
+        "durationMs":  1000,
+        "meta":  {
+                     "version":  "0.1.0",
+                     "scoringVersion":  "s1",
+                     "rulesetVersion":  "0.1.0",
+                     "framework":  "next-app",
+                     "configHash":  "94e95522ec64"
+                 },
+        "score":  {
+                      "bp":  4685,
+                      "display":  "46.9",
+                      "grade":  "D"
+                  },
+        "counts":  {
+                       "auditedFiles":  204,
+                       "componentFiles":  142,
+                       "critical":  3,
+                       "warning":  9,
+                       "advisory":  2,
+                       "suppressed":  0,
+                       "skipped":  0
+                   },
+        "top10":  [
+                      {
+                          "ruleId":  "circular-dependency",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "components/sidebar/sidebar-switcher.tsx",
+                          "startLine":  1,
+                          "endLine":  1,
+                          "symbol":  "module-graph",
+                          "severity":  "critical",
+                          "confidence":  "high",
+                          "title":  "Circular dependency across 3 modules",
+                          "description":  "Runtime import cycle: components/sidebar/sidebar-switcher.tsx \u003c-\u003e components/utility/profile-settings.tsx \u003c-\u003e components/utility/theme-switcher.tsx.",
+                          "recommendation":  "Break the cycle by extracting shared code out of components/sidebar/sidebar-switcher.tsx and components/utility/profile-settings.tsx.",
+                          "metrics":  {
+                                          "cycleLength":  3,
+                                          "members":  [
+                                                          "components/sidebar/sidebar-switcher.tsx",
+                                                          "components/utility/profile-settings.tsx",
+                                                          "components/utility/theme-switcher.tsx"
+                                                      ],
+                                          "barrels":  [
+
+                                                      ],
+                                          "typeOnly":  false
+                                      },
+                          "fingerprint":  "fb330f670a865881"
+                      },
+                      {
+                          "ruleId":  "circular-dependency",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "components/sidebar/sidebar.tsx",
+                          "startLine":  1,
+                          "endLine":  1,
+                          "symbol":  "module-graph",
+                          "severity":  "critical",
+                          "confidence":  "high",
+                          "title":  "Circular dependency across 2 modules",
+                          "description":  "Runtime import cycle: components/sidebar/sidebar.tsx \u003c-\u003e components/ui/dashboard.tsx.",
+                          "recommendation":  "Break the cycle by extracting shared code out of components/sidebar/sidebar.tsx and components/ui/dashboard.tsx.",
+                          "metrics":  {
+                                          "cycleLength":  2,
+                                          "members":  [
+                                                          "components/sidebar/sidebar.tsx",
+                                                          "components/ui/dashboard.tsx"
+                                                      ],
+                                          "barrels":  [
+
+                                                      ],
+                                          "typeOnly":  false
+                                      },
+                          "fingerprint":  "8d563643a9ffd954"
+                      },
+                      {
+                          "ruleId":  "circular-dependency",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "lib/retrieval/processing/csv.ts",
+                          "startLine":  1,
+                          "endLine":  1,
+                          "symbol":  "module-graph",
+                          "severity":  "critical",
+                          "confidence":  "high",
+                          "title":  "Circular dependency across 7 modules",
+                          "description":  "Runtime import cycle: lib/retrieval/processing/csv.ts \u003c-\u003e lib/retrieval/processing/docx.ts \u003c-\u003e lib/retrieval/processing/index.ts \u003c-\u003e lib/retrieval/processing/json.ts \u003c-\u003e lib/retrieval/processing/md.ts \u003c-\u003e lib/retrieval/processing/pdf.ts \u003c-\u003e lib/retrieval/processing/txt.ts.",
+                          "recommendation":  "Break the cycle by extracting shared code out of lib/retrieval/processing/csv.ts and lib/retrieval/processing/docx.ts.",
+                          "metrics":  {
+                                          "cycleLength":  7,
+                                          "members":  [
+                                                          "lib/retrieval/processing/csv.ts",
+                                                          "lib/retrieval/processing/docx.ts",
+                                                          "lib/retrieval/processing/index.ts",
+                                                          "lib/retrieval/processing/json.ts",
+                                                          "lib/retrieval/processing/md.ts",
+                                                          "lib/retrieval/processing/pdf.ts",
+                                                          "lib/retrieval/processing/txt.ts"
+                                                      ],
+                                          "barrels":  [
+
+                                                      ],
+                                          "typeOnly":  false
+                                      },
+                          "fingerprint":  "2d57faf4083793ba"
+                      },
+                      {
+                          "ruleId":  "high-fan-out",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "app/[locale]/[workspaceid]/layout.tsx",
+                          "startLine":  27,
+                          "endLine":  183,
+                          "symbol":  "WorkspaceLayout",
+                          "severity":  "warning",
+                          "confidence":  "high",
+                          "title":  "Module \"app/[locale]/[workspaceid]/layout.tsx\" imports 17 local modules",
+                          "description":  "Imports 17 distinct local project modules (threshold: 15).",
+                          "recommendation":  "Split orchestration responsibilities or introduce a cohesive feature facade to reduce local coupling.",
+                          "metrics":  {
+                                          "localImportCount":  17,
+                                          "threshold":  15,
+                                          "hasComponent":  true
+                                      },
+                          "fingerprint":  "f3ba8eb156ce69ad"
+                      },
+                      {
+                          "ruleId":  "high-fan-out",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "components/chat/chat-ui.tsx",
+                          "startLine":  24,
+                          "endLine":  230,
+                          "symbol":  "ChatUI",
+                          "severity":  "warning",
+                          "confidence":  "high",
+                          "title":  "Module \"components/chat/chat-ui.tsx\" imports 18 local modules",
+                          "description":  "Imports 18 distinct local project modules (threshold: 15).",
+                          "recommendation":  "Split orchestration responsibilities or introduce a cohesive feature facade to reduce local coupling.",
+                          "metrics":  {
+                                          "localImportCount":  18,
+                                          "threshold":  15,
+                                          "hasComponent":  true
+                                      },
+                          "fingerprint":  "749660beda72c9d6"
+                      },
+                      {
+                          "ruleId":  "component-bloat",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "components/messages/message.tsx",
+                          "startLine":  39,
+                          "endLine":  445,
+                          "symbol":  "Message",
+                          "severity":  "warning",
+                          "confidence":  "high",
+                          "title":  "Component \"Message\" mixes 5 state islands across 373 eLOC",
+                          "description":  "5 state islands: {isHovering}, {editedMessage}, {selectedImage, showImagePreview}, {selectedFileItem, showFileItemPreview}, {viewSources} (373 eLOC, 31 JSX branches).",
+                          "recommendation":  "Extract the {isHovering} responsibility and the {editedMessage} responsibility into separate components or custom hooks.",
+                          "metrics":  {
+                                          "eLoc":  373,
+                                          "islandCount":  5,
+                                          "jsxBranchCount":  31,
+                                          "islands":  [
+                                                          "{isHovering}",
+                                                          "{editedMessage}",
+                                                          "{selectedImage, showImagePreview}",
+                                                          "{selectedFileItem, showFileItemPreview}",
+                                                          "{viewSources}"
+                                                      ]
+                                      },
+                          "fingerprint":  "726ba7ceab2e60dd"
+                      },
+                      {
+                          "ruleId":  "high-fan-out",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "components/sidebar/items/all/sidebar-create-item.tsx",
+                          "startLine":  41,
+                          "endLine":  254,
+                          "symbol":  "SidebarCreateItem",
+                          "severity":  "warning",
+                          "confidence":  "high",
+                          "title":  "Module \"components/sidebar/items/all/sidebar-create-item.tsx\" imports 19 local modules",
+                          "description":  "Imports 19 distinct local project modules (threshold: 15).",
+                          "recommendation":  "Split orchestration responsibilities or introduce a cohesive feature facade to reduce local coupling.",
+                          "metrics":  {
+                                          "localImportCount":  19,
+                                          "threshold":  15,
+                                          "hasComponent":  true
+                                      },
+                          "fingerprint":  "954788c9e6f04825"
+                      },
+                      {
+                          "ruleId":  "high-fan-out",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "components/sidebar/items/all/sidebar-update-item.tsx",
+                          "startLine":  97,
+                          "endLine":  680,
+                          "symbol":  "SidebarUpdateItem",
+                          "severity":  "warning",
+                          "confidence":  "high",
+                          "title":  "Module \"components/sidebar/items/all/sidebar-update-item.tsx\" imports 22 local modules",
+                          "description":  "Imports 22 distinct local project modules (threshold: 15).",
+                          "recommendation":  "Split orchestration responsibilities or introduce a cohesive feature facade to reduce local coupling.",
+                          "metrics":  {
+                                          "localImportCount":  22,
+                                          "threshold":  15,
+                                          "hasComponent":  true
+                                      },
+                          "fingerprint":  "ace7d1f9c13ae91e"
+                      },
+                      {
+                          "ruleId":  "high-fan-out",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "components/sidebar/sidebar-data-list.tsx",
+                          "startLine":  31,
+                          "endLine":  344,
+                          "symbol":  "SidebarDataList",
+                          "severity":  "warning",
+                          "confidence":  "high",
+                          "title":  "Module \"components/sidebar/sidebar-data-list.tsx\" imports 22 local modules",
+                          "description":  "Imports 22 distinct local project modules (threshold: 15).",
+                          "recommendation":  "Split orchestration responsibilities or introduce a cohesive feature facade to reduce local coupling.",
+                          "metrics":  {
+                                          "localImportCount":  22,
+                                          "threshold":  15,
+                                          "hasComponent":  true
+                                      },
+                          "fingerprint":  "cb9025ba1e9042cc"
+                      },
+                      {
+                          "ruleId":  "component-bloat",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "components/utility/profile-settings.tsx",
+                          "startLine":  48,
+                          "endLine":  763,
+                          "symbol":  "ProfileSettings",
+                          "severity":  "warning",
+                          "confidence":  "high",
+                          "title":  "Component \"ProfileSettings\" mixes 17 state islands across 642 eLOC",
+                          "description":  "17 state islands: {displayName}, {loadingUsername, username, usernameAvailable}, {useAzureOpenai}, {openaiAPIKey}, {openaiOrgID}, {azureOpenaiAPIKey}, {azureOpenaiEndpoint}, {azureOpenai35TurboID}, {azureOpenai45TurboID}, {azureOpenai45VisionID}, {azureEmbeddingsID}, {anthropicAPIKey}, {googleGeminiAPIKey}, {mistralAPIKey}, {groqAPIKey}, {perplexityAPIKey}, {openrouterAPIKey} (642 eLOC, 30 JSX branches).",
+                          "recommendation":  "Extract the {displayName} responsibility and the {loadingUsername, username, usernameAvailable} responsibility into separate components or custom hooks.",
+                          "metrics":  {
+                                          "eLoc":  642,
+                                          "islandCount":  17,
+                                          "jsxBranchCount":  30,
+                                          "islands":  [
+                                                          "{displayName}",
+                                                          "{loadingUsername, username, usernameAvailable}",
+                                                          "{useAzureOpenai}",
+                                                          "{openaiAPIKey}",
+                                                          "{openaiOrgID}",
+                                                          "{azureOpenaiAPIKey}",
+                                                          "{azureOpenaiEndpoint}",
+                                                          "{azureOpenai35TurboID}",
+                                                          "{azureOpenai45TurboID}",
+                                                          "{azureOpenai45VisionID}",
+                                                          "{azureEmbeddingsID}",
+                                                          "{anthropicAPIKey}",
+                                                          "{googleGeminiAPIKey}",
+                                                          "{mistralAPIKey}",
+                                                          "{groqAPIKey}",
+                                                          "{perplexityAPIKey}",
+                                                          "{openrouterAPIKey}"
+                                                      ]
+                                      },
+                          "fingerprint":  "8d3f0bcfec44453c"
+                      }
+                  ]
+    },
+    {
+        "repo":  "midday",
+        "durationMs":  3225,
+        "meta":  {
+                     "version":  "0.1.0",
+                     "scoringVersion":  "s1",
+                     "rulesetVersion":  "0.1.0",
+                     "framework":  "next-app",
+                     "configHash":  "94e95522ec64"
+                 },
+        "score":  {
+                      "bp":  7800,
+                      "display":  "78.0",
+                      "grade":  "B"
+                  },
+        "counts":  {
+                       "auditedFiles":  716,
+                       "componentFiles":  540,
+                       "critical":  0,
+                       "warning":  19,
+                       "advisory":  23,
+                       "suppressed":  0,
+                       "skipped":  0
+                   },
+        "top10":  [
+                      {
+                          "ruleId":  "component-bloat",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "src/app/[locale]/(public)/p/[portalId]/portal-content.tsx",
+                          "startLine":  34,
+                          "endLine":  434,
+                          "symbol":  "PortalContent",
+                          "severity":  "warning",
+                          "confidence":  "high",
+                          "title":  "Component \"PortalContent\" mixes 3 state islands across 370 eLOC",
+                          "description":  "3 state islands: {selectedIds}, {isDownloading}, {downloadingId} (370 eLOC, 18 JSX branches).",
+                          "recommendation":  "Extract the {selectedIds} responsibility and the {isDownloading} responsibility into separate components or custom hooks.",
+                          "metrics":  {
+                                          "eLoc":  370,
+                                          "islandCount":  3,
+                                          "jsxBranchCount":  18,
+                                          "islands":  [
+                                                          "{selectedIds}",
+                                                          "{isDownloading}",
+                                                          "{downloadingId}"
+                                                      ]
+                                      },
+                          "fingerprint":  "a3beb47e5c590dd8"
+                      },
+                      {
+                          "ruleId":  "component-bloat",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "src/components/bank-account.tsx",
+                          "startLine":  94,
+                          "endLine":  490,
+                          "symbol":  "BankAccount",
+                          "severity":  "warning",
+                          "confidence":  "high",
+                          "title":  "Component \"BankAccount\" mixes 3 state islands across 374 eLOC",
+                          "description":  "3 state islands: {deleteValue, isDeleteOpen}, {isEditOpen}, {showSensitive} (374 eLOC, 40 JSX branches).",
+                          "recommendation":  "Extract the {deleteValue, isDeleteOpen} responsibility and the {isEditOpen} responsibility into separate components or custom hooks.",
+                          "metrics":  {
+                                          "eLoc":  374,
+                                          "islandCount":  3,
+                                          "jsxBranchCount":  40,
+                                          "islands":  [
+                                                          "{deleteValue, isDeleteOpen}",
+                                                          "{isEditOpen}",
+                                                          "{showSensitive}"
+                                                      ]
+                                      },
+                          "fingerprint":  "9585a4fe54a8c989"
+                      },
+                      {
+                          "ruleId":  "component-bloat",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "src/components/chat/chat-input.tsx",
+                          "startLine":  250,
+                          "endLine":  835,
+                          "symbol":  "ChatInput",
+                          "severity":  "warning",
+                          "confidence":  "high",
+                          "title":  "Component \"ChatInput\" mixes 4 state islands across 539 eLOC",
+                          "description":  "4 state islands: {mounted}, {highlightedIndex, mcpOpen, mentionQuery, showAppsPanel, showSuggestions}, {connectorsModalOpen}, {files} (539 eLOC, 20 JSX branches).",
+                          "recommendation":  "Extract the {mounted} responsibility and the {highlightedIndex, mcpOpen, mentionQuery, showAppsPanel, showSuggestions} responsibility into separate components or custom hooks.",
+                          "metrics":  {
+                                          "eLoc":  539,
+                                          "islandCount":  4,
+                                          "jsxBranchCount":  20,
+                                          "islands":  [
+                                                          "{mounted}",
+                                                          "{highlightedIndex, mcpOpen, mentionQuery, showAppsPanel, showSuggestions}",
+                                                          "{connectorsModalOpen}",
+                                                          "{files}"
+                                                      ]
+                                      },
+                          "fingerprint":  "1a8f42881bb757df"
+                      },
+                      {
+                          "ruleId":  "hook-soup",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "src/components/chat/chat-input.tsx",
+                          "startLine":  250,
+                          "endLine":  835,
+                          "symbol":  "ChatInput",
+                          "severity":  "warning",
+                          "confidence":  "high",
+                          "title":  "Component \"ChatInput\" bundles 5 effects across 4 state islands",
+                          "description":  "5 effect hooks touch disjoint state/prop sets across 14 primitive hooks.",
+                          "recommendation":  "Group each independent effect and its state bindings into a dedicated custom hook (e.g. useXxx) or split the component.",
+                          "metrics":  {
+                                          "effectCount":  5,
+                                          "primitiveHookCount":  14,
+                                          "islandCount":  4,
+                                          "disjointEffects":  true
+                                      },
+                          "fingerprint":  "d0b71aef24a21ba9"
+                      },
+                      {
+                          "ruleId":  "component-bloat",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "src/components/inbox/inbox-details.tsx",
+                          "startLine":  47,
+                          "endLine":  595,
+                          "symbol":  "InboxDetails",
+                          "severity":  "warning",
+                          "confidence":  "high",
+                          "title":  "Component \"InboxDetails\" mixes 3 state islands across 489 eLOC",
+                          "description":  "3 state islands: {params}, {imageLoading, showFallback}, {showDeleteDialog} (489 eLOC, 46 JSX branches).",
+                          "recommendation":  "Extract the {params} responsibility and the {imageLoading, showFallback} responsibility into separate components or custom hooks.",
+                          "metrics":  {
+                                          "eLoc":  489,
+                                          "islandCount":  3,
+                                          "jsxBranchCount":  46,
+                                          "islands":  [
+                                                          "{params}",
+                                                          "{imageLoading, showFallback}",
+                                                          "{showDeleteDialog}"
+                                                      ]
+                                      },
+                          "fingerprint":  "779fc7399f5eb670"
+                      },
+                      {
+                          "ruleId":  "hook-soup",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "src/components/inbox/inbox-view.tsx",
+                          "startLine":  28,
+                          "endLine":  436,
+                          "symbol":  "InboxView",
+                          "severity":  "warning",
+                          "confidence":  "high",
+                          "title":  "Component \"InboxView\" bundles 8 effects across 1 state islands",
+                          "description":  "8 effect hooks touch disjoint state/prop sets across 10 primitive hooks.",
+                          "recommendation":  "Group each independent effect and its state bindings into a dedicated custom hook (e.g. useXxx) or split the component.",
+                          "metrics":  {
+                                          "effectCount":  8,
+                                          "primitiveHookCount":  10,
+                                          "islandCount":  1,
+                                          "disjointEffects":  true
+                                      },
+                          "fingerprint":  "29e8acee285f1598"
+                      },
+                      {
+                          "ruleId":  "component-bloat",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "src/components/inbox/match-transaction.tsx",
+                          "startLine":  26,
+                          "endLine":  255,
+                          "symbol":  "MatchTransaction",
+                          "severity":  "warning",
+                          "confidence":  "high",
+                          "title":  "Component \"MatchTransaction\" mixes 3 state islands across 202 eLOC",
+                          "description":  "3 state islands: {debouncedValue}, {isOpen}, {includeAlreadyMatched} (202 eLOC, 8 JSX branches).",
+                          "recommendation":  "Extract the {debouncedValue} responsibility and the {isOpen} responsibility into separate components or custom hooks.",
+                          "metrics":  {
+                                          "eLoc":  202,
+                                          "islandCount":  3,
+                                          "jsxBranchCount":  8,
+                                          "islands":  [
+                                                          "{debouncedValue}",
+                                                          "{isOpen}",
+                                                          "{includeAlreadyMatched}"
+                                                      ]
+                                      },
+                          "fingerprint":  "2ca2b5d8195aed01"
+                      },
+                      {
+                          "ruleId":  "component-bloat",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "src/components/invoice-toolbar.tsx",
+                          "startLine":  37,
+                          "endLine":  314,
+                          "symbol":  "InvoiceToolbar",
+                          "severity":  "warning",
+                          "confidence":  "high",
+                          "title":  "Component \"InvoiceToolbar\" mixes 4 state islands across 247 eLOC",
+                          "description":  "4 state islands: {isPaid}, {shouldPrefetch}, {paymentSucceeded}, {isDownloading} (247 eLOC, 11 JSX branches).",
+                          "recommendation":  "Extract the {isPaid} responsibility and the {shouldPrefetch} responsibility into separate components or custom hooks.",
+                          "metrics":  {
+                                          "eLoc":  247,
+                                          "islandCount":  4,
+                                          "jsxBranchCount":  11,
+                                          "islands":  [
+                                                          "{isPaid}",
+                                                          "{shouldPrefetch}",
+                                                          "{paymentSucceeded}",
+                                                          "{isDownloading}"
+                                                      ]
+                                      },
+                          "fingerprint":  "6da8b4b96926dbf8"
+                      },
+                      {
+                          "ruleId":  "component-bloat",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "src/components/invoice/settings-menu.tsx",
+                          "startLine":  131,
+                          "endLine":  829,
+                          "symbol":  "SettingsMenu",
+                          "severity":  "warning",
+                          "confidence":  "high",
+                          "title":  "Component \"SettingsMenu\" mixes 4 state islands across 641 eLOC",
+                          "description":  "4 state islands: {deleteDialogOpen}, {newName, renameDialogOpen}, {disconnectDialogOpen}, {customPaymentDays} (641 eLOC, 13 JSX branches).",
+                          "recommendation":  "Extract the {deleteDialogOpen} responsibility and the {newName, renameDialogOpen} responsibility into separate components or custom hooks.",
+                          "metrics":  {
+                                          "eLoc":  641,
+                                          "islandCount":  4,
+                                          "jsxBranchCount":  13,
+                                          "islands":  [
+                                                          "{deleteDialogOpen}",
+                                                          "{newName, renameDialogOpen}",
+                                                          "{disconnectDialogOpen}",
+                                                          "{customPaymentDays}"
+                                                      ]
+                                      },
+                          "fingerprint":  "7fb98fdce65571cd"
+                      },
+                      {
+                          "ruleId":  "hook-soup",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "src/components/invoice/summary.tsx",
+                          "startLine":  12,
+                          "endLine":  254,
+                          "symbol":  "Summary",
+                          "severity":  "warning",
+                          "confidence":  "high",
+                          "title":  "Component \"Summary\" bundles 4 effects across 0 state islands",
+                          "description":  "4 effect hooks touch disjoint state/prop sets across 4 primitive hooks.",
+                          "recommendation":  "Group each independent effect and its state bindings into a dedicated custom hook (e.g. useXxx) or split the component.",
+                          "metrics":  {
+                                          "effectCount":  4,
+                                          "primitiveHookCount":  4,
+                                          "islandCount":  0,
+                                          "disjointEffects":  true
+                                      },
+                          "fingerprint":  "8f7a1845e716d08f"
+                      }
+                  ]
+    },
+    {
+        "repo":  "excalidraw-app",
+        "durationMs":  709,
+        "meta":  {
+                     "version":  "0.1.0",
+                     "scoringVersion":  "s1",
+                     "rulesetVersion":  "0.1.0",
+                     "framework":  "vite",
+                     "configHash":  "b998b4789c61"
+                 },
+        "score":  {
+                      "bp":  5200,
+                      "display":  "52.0",
+                      "grade":  "D"
+                  },
+        "counts":  {
+                       "auditedFiles":  43,
+                       "componentFiles":  15,
+                       "critical":  0,
+                       "warning":  3,
+                       "advisory":  1,
+                       "suppressed":  0,
+                       "skipped":  0
+                   },
+        "top10":  [
+                      {
+                          "ruleId":  "component-bloat",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "App.tsx",
+                          "startLine":  375,
+                          "endLine":  1319,
+                          "symbol":  "ExcalidrawWrapper",
+                          "severity":  "warning",
+                          "confidence":  "high",
+                          "title":  "Component \"ExcalidrawWrapper\" mixes 3 state islands across 851 eLOC",
+                          "description":  "3 state islands: {errorMessage}, {langCode}, {latestShareableLink} (851 eLOC, 18 JSX branches).",
+                          "recommendation":  "Extract the {errorMessage} responsibility and the {langCode} responsibility into separate components or custom hooks.",
+                          "metrics":  {
+                                          "eLoc":  851,
+                                          "islandCount":  3,
+                                          "jsxBranchCount":  18,
+                                          "islands":  [
+                                                          "{errorMessage}",
+                                                          "{langCode}",
+                                                          "{latestShareableLink}"
+                                                      ]
+                                      },
+                          "fingerprint":  "ad20965cd0960a9e"
+                      },
+                      {
+                          "ruleId":  "high-fan-out",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "App.tsx",
+                          "startLine":  375,
+                          "endLine":  1319,
+                          "symbol":  "ExcalidrawWrapper",
+                          "severity":  "warning",
+                          "confidence":  "high",
+                          "title":  "Module \"App.tsx\" imports 30 local modules",
+                          "description":  "Imports 30 distinct local project modules (threshold: 15).",
+                          "recommendation":  "Split orchestration responsibilities or introduce a cohesive feature facade to reduce local coupling.",
+                          "metrics":  {
+                                          "localImportCount":  30,
+                                          "threshold":  15,
+                                          "hasComponent":  true
+                                      },
+                          "fingerprint":  "786f824bba78c63b"
+                      },
+                      {
+                          "ruleId":  "hook-soup",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "App.tsx",
+                          "startLine":  375,
+                          "endLine":  1319,
+                          "symbol":  "ExcalidrawWrapper",
+                          "severity":  "warning",
+                          "confidence":  "high",
+                          "title":  "Component \"ExcalidrawWrapper\" bundles 5 effects across 3 state islands",
+                          "description":  "5 effect hooks touch disjoint state/prop sets across 8 primitive hooks.",
+                          "recommendation":  "Group each independent effect and its state bindings into a dedicated custom hook (e.g. useXxx) or split the component.",
+                          "metrics":  {
+                                          "effectCount":  5,
+                                          "primitiveHookCount":  8,
+                                          "islandCount":  3,
+                                          "disjointEffects":  true
+                                      },
+                          "fingerprint":  "266930faf4ba265c"
+                      },
+                      {
+                          "ruleId":  "circular-dependency",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "collab/Collab.tsx",
+                          "startLine":  1,
+                          "endLine":  1,
+                          "symbol":  "module-graph",
+                          "severity":  "info",
+                          "confidence":  "medium",
+                          "title":  "Type-only circular import across 4 modules",
+                          "description":  "Type-only import cycle (no runtime impact): collab/Collab.tsx \u003c-\u003e collab/Portal.tsx \u003c-\u003e data/firebase.ts \u003c-\u003e data/index.ts.",
+                          "recommendation":  "Move shared TypeScript types into a dedicated types module if clearer layering is desired.",
+                          "metrics":  {
+                                          "cycleLength":  4,
+                                          "members":  [
+                                                          "collab/Collab.tsx",
+                                                          "collab/Portal.tsx",
+                                                          "data/firebase.ts",
+                                                          "data/index.ts"
+                                                      ],
+                                          "barrels":  [
+
+                                                      ],
+                                          "typeOnly":  true
+                                      },
+                          "fingerprint":  "e564bd1a21fc5774"
+                      }
+                  ]
+    },
+    {
+        "repo":  "excalidraw-pkg",
+        "durationMs":  5915,
+        "meta":  {
+                     "version":  "0.1.0",
+                     "scoringVersion":  "s1",
+                     "rulesetVersion":  "0.1.0",
+                     "framework":  "vite",
+                     "configHash":  "b998b4789c61"
+                 },
+        "score":  {
+                      "bp":  9246,
+                      "display":  "92.5",
+                      "grade":  "A"
+                  },
+        "counts":  {
+                       "auditedFiles":  402,
+                       "componentFiles":  167,
+                       "critical":  0,
+                       "warning":  2,
+                       "advisory":  4,
+                       "suppressed":  0,
+                       "skipped":  0
+                   },
+        "top10":  [
+                      {
+                          "ruleId":  "hook-soup",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "components/FontPicker/FontPickerList.tsx",
+                          "startLine":  63,
+                          "endLine":  606,
+                          "symbol":  "FontPickerList",
+                          "severity":  "warning",
+                          "confidence":  "high",
+                          "title":  "Component \"FontPickerList\" bundles 6 effects across 1 state islands",
+                          "description":  "6 effect hooks touch disjoint state/prop sets across 7 primitive hooks.",
+                          "recommendation":  "Group each independent effect and its state bindings into a dedicated custom hook (e.g. useXxx) or split the component.",
+                          "metrics":  {
+                                          "effectCount":  6,
+                                          "primitiveHookCount":  7,
+                                          "islandCount":  1,
+                                          "disjointEffects":  true
+                                      },
+                          "fingerprint":  "6c95dcae178234e3"
+                      },
+                      {
+                          "ruleId":  "component-bloat",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "components/MobileToolbar.tsx",
+                          "startLine":  49,
+                          "endLine":  376,
+                          "symbol":  "MobileToolbar",
+                          "severity":  "warning",
+                          "confidence":  "high",
+                          "title":  "Component \"MobileToolbar\" mixes 4 state islands across 301 eLOC",
+                          "description":  "4 state islands: {isOtherShapesMenuOpen}, {lastActiveGenericShape}, {lastActiveLinearElement}, {toolbarWidth} (301 eLOC, 15 JSX branches).",
+                          "recommendation":  "Extract the {isOtherShapesMenuOpen} responsibility and the {lastActiveGenericShape} responsibility into separate components or custom hooks.",
+                          "metrics":  {
+                                          "eLoc":  301,
+                                          "islandCount":  4,
+                                          "jsxBranchCount":  15,
+                                          "islands":  [
+                                                          "{isOtherShapesMenuOpen}",
+                                                          "{lastActiveGenericShape}",
+                                                          "{lastActiveLinearElement}",
+                                                          "{toolbarWidth}"
+                                                      ]
+                                      },
+                          "fingerprint":  "d6e6e219318b9f37"
+                      },
+                      {
+                          "ruleId":  "component-bloat",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "components/ImageExportDialog.tsx",
+                          "startLine":  67,
+                          "endLine":  362,
+                          "symbol":  "ImageExportModal",
+                          "severity":  "warning",
+                          "confidence":  "medium",
+                          "title":  "Component \"ImageExportModal\" mixes 2 state islands across 276 eLOC",
+                          "description":  "2 state islands: {embedScene, exportScale, exportWithBackground, onCopy, projectName, renderError}, {exportSelectionOnly} (276 eLOC, 5 JSX branches).",
+                          "recommendation":  "Extract the {embedScene, exportScale, exportWithBackground, onCopy, projectName, renderError} responsibility and the {exportSelectionOnly} responsibility into separate components or custom hooks.",
+                          "metrics":  {
+                                          "eLoc":  276,
+                                          "islandCount":  2,
+                                          "jsxBranchCount":  5,
+                                          "islands":  [
+                                                          "{embedScene, exportScale, exportWithBackground, onCopy, projectName, renderError}",
+                                                          "{exportSelectionOnly}"
+                                                      ]
+                                      },
+                          "fingerprint":  "cd7a9ce14d7d0927"
+                      },
+                      {
+                          "ruleId":  "hook-soup",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "components/ImageExportDialog.tsx",
+                          "startLine":  67,
+                          "endLine":  362,
+                          "symbol":  "ImageExportModal",
+                          "severity":  "warning",
+                          "confidence":  "medium",
+                          "title":  "Component \"ImageExportModal\" bundles 2 effects across 2 state islands",
+                          "description":  "8 primitive hooks span 2 independent state islands.",
+                          "recommendation":  "Group each independent effect and its state bindings into a dedicated custom hook (e.g. useXxx) or split the component.",
+                          "metrics":  {
+                                          "effectCount":  2,
+                                          "primitiveHookCount":  8,
+                                          "islandCount":  2,
+                                          "disjointEffects":  false
+                                      },
+                          "fingerprint":  "f168729b7f3b9ced"
+                      },
+                      {
+                          "ruleId":  "component-bloat",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "components/LayerUI.tsx",
+                          "startLine":  158,
+                          "endLine":  745,
+                          "symbol":  "LayerUI",
+                          "severity":  "warning",
+                          "confidence":  "medium",
+                          "title":  "Component \"LayerUI\" mixes 1 state islands across 553 eLOC",
+                          "description":  "1 state islands: {eyeDropperState} (553 eLOC, 60 JSX branches).",
+                          "recommendation":  "Extract cohesive sub-trees and derived logic into smaller child components.",
+                          "metrics":  {
+                                          "eLoc":  553,
+                                          "islandCount":  1,
+                                          "jsxBranchCount":  60,
+                                          "islands":  [
+                                                          "{eyeDropperState}"
+                                                      ]
+                                      },
+                          "fingerprint":  "2ecd5a8fcadb3e51"
+                      },
+                      {
+                          "ruleId":  "component-bloat",
+                          "ruleVersion":  "0.1.0",
+                          "filePath":  "components/LibraryMenuItems.tsx",
+                          "startLine":  60,
+                          "endLine":  461,
+                          "symbol":  "LibraryMenuItems",
+                          "severity":  "warning",
+                          "confidence":  "medium",
+                          "title":  "Component \"LibraryMenuItems\" mixes 2 state islands across 365 eLOC",
+                          "description":  "2 state islands: {lastSelectedItem}, {searchInputValue} (365 eLOC, 19 JSX branches).",
+                          "recommendation":  "Extract the {lastSelectedItem} responsibility and the {searchInputValue} responsibility into separate components or custom hooks.",
+                          "metrics":  {
+                                          "eLoc":  365,
+                                          "islandCount":  2,
+                                          "jsxBranchCount":  19,
+                                          "islands":  [
+                                                          "{lastSelectedItem}",
+                                                          "{searchInputValue}"
+                                                      ]
+                                      },
+                          "fingerprint":  "bfbbc8722383dcf2"
+                      }
+                  ]
+    }
+]
