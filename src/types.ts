@@ -17,7 +17,7 @@ export type Confidence = 'high' | 'medium';
 
 export type Grade = 'A' | 'B' | 'C' | 'D' | 'F';
 
-export interface ModuLensThresholds {
+export interface CohescanThresholds {
   componentBloatEloc?: number;
   componentBloatMediumEloc?: number;
   componentBloatIslands?: number;
@@ -26,16 +26,16 @@ export interface ModuLensThresholds {
   highFanOutImports?: number;
 }
 
-export interface ModuLensConfig {
+export interface CohescanConfig {
   include: string[];
   ignore: string[];
   framework: ConfigFramework;
-  thresholds: Required<ModuLensThresholds>;
+  thresholds: Required<CohescanThresholds>;
   rules: Record<RuleId, RuleLevel>;
   configHash: string;
 }
 
-export interface RawModuLensConfig {
+export interface RawCohescanConfig {
   include?: unknown;
   ignore?: unknown;
   framework?: unknown;

@@ -2,7 +2,7 @@ import { compareDeterministic } from '../core/discover.js';
 import type {
   DependencyGraph,
   FileSummary,
-  ModuLensConfig,
+  CohescanConfig,
   RuleId,
   Severity,
   Violation,
@@ -77,7 +77,7 @@ export function sortViolationsDeterministically(violations: Violation[]): Violat
 export function runAllRules(
   summaries: FileSummary[],
   graph: DependencyGraph,
-  config: ModuLensConfig
+  config: CohescanConfig
 ): Violation[] {
   const sortedSummaries = [...summaries].sort((a, b) =>
     compareDeterministic(a.filePath, b.filePath)

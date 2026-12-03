@@ -1,6 +1,6 @@
-# ModuLens v0.1 PRD
+# Cohescan v0.1 PRD
 
-**Package:** `modulens` | **CLI:** `npx modulens audit` | **Target:** React + Next.js (App Router, Pages Router) + Vite React, TS/JS **Status:** Build spec for v0.1 only. The long v1.0 PRD stays as the vision doc; nothing in it is in scope unless listed here.
+**Package:** `cohescan` | **CLI:** `npx cohescan audit` | **Target:** React + Next.js (App Router, Pages Router) + Vite React, TS/JS **Status:** Build spec for v0.1 only. The long v1.0 PRD stays as the vision doc; nothing in it is in scope unless listed here.
 
 ## 1. Goal
 
@@ -31,27 +31,27 @@ Baseline files, SARIF, Markdown/AI reporters, caching, worker threads, monorepo 
 
 ## 4. Users and primary flow
 
-A developer (or a team lead) runs `npx modulens audit` in a repo root, gets a score, a short list of the worst files, and for each finding a concrete reason and a suggested extraction. In CI they run `--ci --min-score N` to stop regressions.
+A developer (or a team lead) runs `npx cohescan audit` in a repo root, gets a score, a short list of the worst files, and for each finding a concrete reason and a suggested extraction. In CI they run `--ci --min-score N` to stop regressions.
 
 ## 5. CLI
 
 ```
-npx modulens audit [dir]
+npx cohescan audit [dir]
   --format <terminal|json>     default: terminal
   --top <n>                    findings shown in terminal, default 5
   --ci                         exit 1 on gate failure
   --min-score <n>              default 0 (used with --ci)
   --strict                     also count medium-confidence findings in the score
-  --config <path>              default: modulens.config.json or "modulens" key in package.json
+  --config <path>              default: cohescan.config.json or "cohescan" key in package.json
   --verbose                    list every finding, suppressed findings, skipped files
-npx modulens explain <rule-id>  description, why it matters, bad/good example
+npx cohescan explain <rule-id>  description, why it matters, bad/good example
 ```
 
 **Exit codes:** 0 ok, 1 CI gate failed (score below min, or any critical finding), 2 usage/config error, 3 internal error.
 
-**Config:** JSON only (`modulens.config.json`) or a `modulens` key in `package.json`. No `.ts` config, because loading it would execute project code and break principle 1. Fields: `include`, `ignore`, `framework` (`auto` | `nextjs-app` | `nextjs-pages` | `vite` | `spa`), `thresholds`, `rules` (per-rule `off` | `info` | `warning` | `critical`). Invalid config produces a clear error and exit 2.
+**Config:** JSON only (`cohescan.config.json`) or a `cohescan` key in `package.json`. No `.ts` config, because loading it would execute project code and break principle 1. Fields: `include`, `ignore`, `framework` (`auto` | `nextjs-app` | `nextjs-pages` | `vite` | `spa`), `thresholds`, `rules` (per-rule `off` | `info` | `warning` | `critical`). Invalid config produces a clear error and exit 2.
 
-**Suppression:** `// modulens-ignore-next-line <rule-id>` and `/* modulens-ignore-file <rule-id> */`. Unknown rule IDs in a directive are reported as warnings. Suppressed findings are excluded from the score and shown under `--verbose`.
+**Suppression:** `// cohescan-ignore-next-line <rule-id>` and `/* cohescan-ignore-file <rule-id> */`. Unknown rule IDs in a directive are reported as warnings. Suppressed findings are excluded from the score and shown under `--verbose`.
 
 **Defaults:** include `src/**`, `app/**`, `pages/**` (`.ts .tsx .js .jsx`); ignore `node_modules`, `.next`, `dist`, `build`, `coverage`, `*.d.ts`, `*.test.*`, `*.spec.*`, `*.stories.*`, files with a `@generated` header.
 
@@ -184,7 +184,7 @@ score          = scoreBp / 100, shown to one decimal (round half up)
 **Terminal (default)**
 
 ```
-  ModuLens  v0.1.0
+  Cohescan  v0.1.0
   Project   my-next-app   Framework  Next.js (App Router)
   Files     142 audited / 61 component files
 
@@ -231,13 +231,13 @@ score          = scoreBp / 100, shown to one decimal (round half up)
 | 1 | Scaffold, discovery, oxc parse, per-file summaries, resolver, graph, `circular-dependency`, `high-fan-out`, JSON reporter | Fixtures green, deterministic JSON on 3 fixtures |
 | 2 | State islands, `component-bloat`, `hook-soup`, suppression comments | All positive/negative fixtures green; island algorithm documented with 5+ realistic examples |
 | 3 | `fetch-in-effect`, scoring, terminal reporter, `--ci`, `explain`, config validation | End-to-end on all fixtures; exit codes correct |
-| 4 | Corpus run, labelling, constant tuning, README + rule docs, npm publish (`0.1.0`) | Section 9 targets met; `npx modulens audit` works on a clean machine |
+| 4 | Corpus run, labelling, constant tuning, README + rule docs, npm publish (`0.1.0`) | Section 9 targets met; `npx cohescan audit` works on a clean machine |
 
 If week 2 slips, cut `hook-soup` before cutting state islands. If week 4 slips, ship as `0.1.0-beta` with the calibration status stated in the README.
 
 ## 13. Acceptance criteria
 
-1. `npx modulens audit` works with no config on Next.js App, Next.js Pages and Vite fixtures.
+1. `npx cohescan audit` works with no config on Next.js App, Next.js Pages and Vite fixtures.
 2. Alias imports and barrel files resolve correctly in fixtures.
 3. All five rules pass positive, negative and edge fixtures.
 4. Corpus review shows each shipped rule at >= 70% actionable and <= 10% wrong; failing rules are cut or downgraded.
@@ -246,7 +246,7 @@ If week 2 slips, cut `hook-soup` before cutting state islands. If week 4 slips, 
 7. No project code is executed and no network call is made (security tests pass).
 8. Medium-sized repo (about 300 files) completes in a few seconds cold on a normal laptop; actual numbers recorded in the README. No hard performance guarantee.
 9. README documents every rule, the state-island algorithm, and the limits of static analysis.
-10. Published to npm and verified via `npx modulens@0.1.0 audit` on a clean environment.
+10. Published to npm and verified via `npx cohescan@0.1.0 audit` on a clean environment.
 
 ## 14. Risks and mitigations
 
@@ -256,12 +256,12 @@ If week 2 slips, cut `hook-soup` before cutting state islands. If week 4 slips, 
 | oxc AST shape changes between versions | Pin the version; isolate AST access in `core/parse.ts` + `summarize.ts` |
 | Score feels arbitrary | Print the per-rule contribution in `--verbose`; document the formula; label it provisional |
 | Scope creep from the long PRD | Section 2 is binding; anything else goes to a v0.2 list |
-| Name collision on npm | Check `modulens` availability now; fall back to a scoped name (`@yourname/modulens`) while keeping the CLI name |
+| Name collision on npm | Check `cohescan` availability now; fall back to a scoped name (`@yourname/cohescan`) while keeping the CLI name |
 
 ## 15. Decisions for you to confirm
 
 1. **License:** MIT (default recommendation).
-2. **npm name:** confirm `modulens` is free before week 1 ends.
+2. **npm name:** confirm `cohescan` is free before week 1 ends.
 3. **Corpus:** approve the repo list, or swap in repos you know well.
 4. **Hook-soup:** keep in v0.1, or cut to protect the timeline?
 

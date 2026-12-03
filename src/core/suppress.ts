@@ -34,7 +34,7 @@ export function applySuppressions(
           filePath: summary.filePath,
           line: dir.line,
           ruleId: dir.ruleId,
-          message: `Unknown rule ID "${dir.ruleId}" in modulens-ignore-${dir.scope} directive.`,
+          message: `Unknown rule ID "${dir.ruleId}" in cohescan-ignore-${dir.scope} directive.`,
         });
         continue;
       }

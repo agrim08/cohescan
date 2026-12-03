@@ -42,7 +42,7 @@ async function analyzeDirectory(rootDir: string, include: string[] = ['**/*.{ts,
   return { config, summaries, graph, rawViolations, ...suppressed };
 }
 
-describe('Phase 3: ModuLens v0.1 rules and fixtures', () => {
+describe('Phase 3: Cohescan v0.1 rules and fixtures', () => {
   it('component-bloat: positive, negative (cohesive, TanStack, static SVG), and edge (medium)', async () => {
     const res = await analyzeDirectory(path.join(FIXTURES_ROOT, 'component-bloat'));
     const bloat = res.active.filter((v) => v.ruleId === 'component-bloat');
@@ -133,18 +133,18 @@ describe('Phase 3: ModuLens v0.1 rules and fixtures', () => {
   });
 
   it('suppression: next-line, file-level, and warning on unknown rule ID', async () => {
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'modulens-suppress-'));
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cohescan-suppress-'));
     tempDirs.push(dir);
     fs.mkdirSync(path.join(dir, 'src'), { recursive: true });
     fs.writeFileSync(
       path.join(dir, 'src', 'Suppressed.tsx'),
       `
         import { useState, useEffect } from 'react';
-        // modulens-ignore-next-line nonexistent-rule
+        // cohescan-ignore-next-line nonexistent-rule
         export function NextLineDemo() {
           const [data, setData] = useState(null);
           useEffect(() => {
-            // modulens-ignore-next-line fetch-in-effect
+            // cohescan-ignore-next-line fetch-in-effect
             fetch('/api/a').then(setData);
           }, []);
           return <div>{String(data)}</div>;
@@ -154,7 +154,7 @@ describe('Phase 3: ModuLens v0.1 rules and fixtures', () => {
     fs.writeFileSync(
       path.join(dir, 'src', 'FileIgnored.tsx'),
       `
-        /* modulens-ignore-file fetch-in-effect */
+        /* cohescan-ignore-file fetch-in-effect */
         import { useState, useEffect } from 'react';
         export function FileDemo() {
           const [data, setData] = useState(null);
@@ -174,7 +174,7 @@ describe('Phase 3: ModuLens v0.1 rules and fixtures', () => {
   });
 
   it('ignores setter-only custom hook destructurings in state-island counting', async () => {
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'modulens-setter-only-'));
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cohescan-setter-only-'));
     tempDirs.push(dir);
     fs.mkdirSync(path.join(dir, 'src'), { recursive: true });
     const padding = Array.from({ length: 160 }, (_, i) => `  const p${i} = ${i};`).join('\n');
@@ -206,7 +206,7 @@ ${padding}
   });
 
   it('treats useEffect blocks sharing a useRef handle as cohesive in hook-soup and ignores useFormContext', async () => {
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'modulens-ref-cohesive-'));
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cohescan-ref-cohesive-'));
     tempDirs.push(dir);
     fs.mkdirSync(path.join(dir, 'src'), { recursive: true });
     fs.writeFileSync(
@@ -229,7 +229,7 @@ ${padding}
   });
 
   it('merges state islands through derived render bindings and formats 0/1-island titles cleanly', async () => {
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'modulens-derived-link-'));
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cohescan-derived-link-'));
     tempDirs.push(dir);
     fs.mkdirSync(path.join(dir, 'src'), { recursive: true });
     const pad = Array.from({ length: 260 }, (_, i) => `  const line${i} = ${i};`).join('\n');

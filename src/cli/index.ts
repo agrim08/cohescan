@@ -99,7 +99,7 @@ const explainCommand = defineCommand({
 
 const main = defineCommand({
   meta: {
-    name: 'modulens',
+    name: 'cohescan',
     version: '0.1.0',
     description: 'Static structural health analyzer for React, Next.js, and Vite codebases',
   },

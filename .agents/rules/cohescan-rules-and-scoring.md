@@ -3,7 +3,7 @@ trigger: glob
 globs: "**/src/rules/**/*.ts, **/src/scoring/**/*.ts, **/src/core/summarize.ts, **/src/core/graph.ts, **/src/types.ts, **/tests/fixtures/**/*.ts, **/tests/fixtures/**/*.tsx, **/tests/scoring/**/*.ts"
 ---
 
-# ModuLens Rules, State Islands & Scoring Contract
+# Cohescan Rules, State Islands & Scoring Contract
 
 ## 1. Per-File Summary & Violation Schema
 

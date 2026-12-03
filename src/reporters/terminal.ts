@@ -46,7 +46,7 @@ export function formatTerminalReport(
   const fwLabel = formatFrameworkLabel(report.meta.framework);
 
   lines.push('');
-  lines.push(`  ${pc.bold(pc.cyan('ModuLens'))}  v${report.meta.version}`);
+  lines.push(`  ${pc.bold(pc.cyan('Cohescan'))}  v${report.meta.version}`);
   lines.push(`  Project   ${options.projectName}   Framework  ${fwLabel}`);
   lines.push(
     `  Files     ${report.counts.auditedFiles} audited / ${report.counts.componentFiles} component files`

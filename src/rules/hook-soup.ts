@@ -1,4 +1,4 @@
-import type { Confidence, FileSummary, ModuLensConfig, Severity, Violation } from '../types.js';
+import type { Confidence, FileSummary, CohescanConfig, Severity, Violation } from '../types.js';
 import { computeFingerprint } from './fingerprint.js';
 import { computeStateIslands } from './state-islands.js';
 
@@ -30,7 +30,7 @@ function hasDisjointEffectPair(effectRefSets: Array<Set<string>>): boolean {
 
 export function runHookSoupRule(
   summary: FileSummary,
-  config: ModuLensConfig,
+  config: CohescanConfig,
   severity: Severity
 ): Violation[] {
   const violations: Violation[] = [];

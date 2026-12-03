@@ -1,6 +1,6 @@
 import path from 'node:path';
 import { compareDeterministic } from '../core/discover.js';
-import type { FileSummary, ModuLensConfig, Severity, Violation } from '../types.js';
+import type { FileSummary, CohescanConfig, Severity, Violation } from '../types.js';
 import { computeFingerprint } from './fingerprint.js';
 
 export const HIGH_FAN_OUT_VERSION = '0.1.0';
@@ -13,7 +13,7 @@ function isIndexFile(filePath: string): boolean {
 
 export function runHighFanOutRule(
   summary: FileSummary,
-  config: ModuLensConfig,
+  config: CohescanConfig,
   severity: Severity
 ): Violation[] {
   if (summary.isBarrel || isIndexFile(summary.filePath)) {

@@ -1,12 +1,12 @@
 ---
-name: implement-modulens-rule
+name: implement-cohescan-rule
 description: >-
-  Implements or updates one of the five ModuLens v0.1 static analysis rules with
+  Implements or updates one of the five Cohescan v0.1 static analysis rules with
   mandatory positive, negative, and edge fixtures, explain metadata, and
   deterministic fingerprints. Use when adding, modifying, or fixing a rule.
 ---
 
-# Implement a ModuLens v0.1 Rule
+# Implement a Cohescan v0.1 Rule
 
 Use this workflow when implementing or refining `component-bloat`, `hook-soup`, `fetch-in-effect`, `circular-dependency`, or `high-fan-out`.
 
@@ -28,7 +28,7 @@ Use this workflow when implementing or refining `component-bloat`, `hook-soup`, 
 
 4. **Register Rule & Explain Documentation**
    - Register the rule in `src/rules/registry.ts` with its `ruleVersion`, default severity, and base penalty.
-   - Add its `description`, `why it matters`, and bad/good examples for `modulens explain <rule-id>` in `src/cli/explain.ts`.
+   - Add its `description`, `why it matters`, and bad/good examples for `cohescan explain <rule-id>` in `src/cli/explain.ts`.
 
 5. **Write Mandatory Fixtures (`tests/fixtures/<rule-id>/`)**
    - Add **positive** fixtures (should trigger expected confidence & metrics).
@@ -38,4 +38,4 @@ Use this workflow when implementing or refining `component-bloat`, `hook-soup`, 
 ## Validation
 
 - Run `npx vitest run` targeting the rule's fixture tests and `tests/determinism/`.
-- Run `modulens explain <rule-id>` to verify the help output renders cleanly.
+- Run `cohescan explain <rule-id>` to verify the help output renders cleanly.

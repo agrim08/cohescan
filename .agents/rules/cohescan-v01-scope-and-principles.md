@@ -2,9 +2,9 @@
 trigger: always_on
 ---
 
-# ModuLens v0.1 Scope & Engineering Principles
+# Cohescan v0.1 Scope & Engineering Principles
 
-All work in this repository targets **ModuLens v0.1** (`modulens`, CLI `npx modulens audit`) as specified in `rules.md`.
+All work in this repository targets **Cohescan v0.1** (`cohescan`, CLI `npx cohescan audit`) as specified in `rules.md`.
 
 ## 1. Strict v0.1 Scope Guard
 
@@ -19,7 +19,7 @@ If a request touches these, note it as a v0.2 candidate rather than adding it in
 
 ## 2. Non-Negotiable Core Principles
 
-1. **Static only (Security):** Never execute, dynamically `import()`, `require()`, or build target project code. Never load `.ts`/`.js` config files (JSON only: `modulens.config.json` or `"modulens"` in `package.json`). Never make network calls. Never follow symlinks outside the audited root.
+1. **Static only (Security):** Never execute, dynamically `import()`, `require()`, or build target project code. Never load `.ts`/`.js` config files (JSON only: `cohescan.config.json` or `"cohescan"` in `package.json`). Never make network calls. Never follow symlinks outside the audited root.
 2. **AST, not regex:** Parse JS/TS/JSX/TSX with `oxc-parser` and resolve imports with `oxc-resolver`. Isolate all direct `oxc` AST traversal inside `src/core/parse.ts` and `src/core/summarize.ts`.
 3. **Deterministic output:** Same repo + same version must yield byte-identical JSON. Sort discovered files and graph nodes before traversal, normalize paths to POSIX (`/`), use integer math only, and never include timestamps, absolute paths, or source string literals in findings/JSON output.
 4. **Minimal runtime dependencies:** Keep runtime dependencies at **6 or fewer**: `oxc-parser`, `oxc-resolver`, `citty`, `picocolors`, `tinyglobby`, and a lightweight JSON config validator (or hand-written validation). Build with `tsup`, test with `vitest`, target active Node LTS.

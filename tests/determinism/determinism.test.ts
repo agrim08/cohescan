@@ -17,7 +17,7 @@ import type { FileSummary } from '../../src/types.js';
 const tempDirs: string[] = [];
 
 function createSampleRepo(): string {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'modulens-det-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cohescan-det-'));
   tempDirs.push(dir);
   fs.mkdirSync(path.join(dir, 'src', 'features'), { recursive: true });
   fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify({ name: 'det-app', dependencies: { react: '19.0.0', vite: '6.0.0' } }));

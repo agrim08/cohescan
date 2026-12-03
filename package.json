@@ -1,20 +1,20 @@
 {
-  "name": "modulens",
+  "name": "cohescan",
   "version": "0.1.0",
   "description": "Static structural health analyzer for React, Next.js, and Vite codebases",
   "author": "Agrim Gupta",
   "license": "MIT",
-  "homepage": "https://github.com/agrim08/modulens#readme",
+  "homepage": "https://github.com/agrim08/cohescan#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/agrim08/modulens.git"
+    "url": "git+https://github.com/agrim08/cohescan.git"
   },
   "bugs": {
-    "url": "https://github.com/agrim08/modulens/issues"
+    "url": "https://github.com/agrim08/cohescan/issues"
   },
   "type": "module",
   "bin": {
-    "modulens": "./dist/cli/index.js"
+    "cohescan": "./dist/cli/index.js"
   },
   "main": "./dist/cli/index.js",
   "keywords": [

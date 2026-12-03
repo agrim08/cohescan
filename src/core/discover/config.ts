@@ -4,9 +4,9 @@ import path from 'node:path';
 import { DEFAULT_IGNORE, DEFAULT_INCLUDE } from '../../frameworks/detect.js';
 import type {
   ConfigFramework,
-  ModuLensConfig,
-  ModuLensThresholds,
-  RawModuLensConfig,
+  CohescanConfig,
+  CohescanThresholds,
+  RawCohescanConfig,
   RuleId,
   RuleLevel,
 } from '../../types.js';
@@ -36,7 +36,7 @@ const VALID_FRAMEWORKS: readonly ConfigFramework[] = [
 
 const VALID_RULE_LEVELS: readonly RuleLevel[] = ['off', 'info', 'warning', 'critical'];
 
-const DEFAULT_THRESHOLDS: Required<ModuLensThresholds> = {
+const DEFAULT_THRESHOLDS: Required<CohescanThresholds> = {
   componentBloatEloc: 150,
   componentBloatMediumEloc: 250,
   componentBloatIslands: 3,
@@ -85,9 +85,9 @@ function assertPositiveInt(value: unknown, fieldName: string): number {
   return value;
 }
 
-function validateRawConfig(raw: unknown): Omit<ModuLensConfig, 'configHash'> {
+function validateRawConfig(raw: unknown): Omit<CohescanConfig, 'configHash'> {
   if (raw === null || typeof raw !== 'object' || Array.isArray(raw)) {
-    throw new ConfigError('Invalid ModuLens config: root value must be a JSON object.');
+    throw new ConfigError('Invalid Cohescan config: root value must be a JSON object.');
   }
 
   const obj = raw as Record<string, unknown>;
@@ -97,7 +97,7 @@ function validateRawConfig(raw: unknown): Omit<ModuLensConfig, 'configHash'> {
     }
   }
 
-  const typed = obj as RawModuLensConfig;
+  const typed = obj as RawCohescanConfig;
   const include =
     typed.include !== undefined ? assertStringArray(typed.include, 'include') : [...DEFAULT_INCLUDE];
   const ignore =
@@ -115,7 +115,7 @@ function validateRawConfig(raw: unknown): Omit<ModuLensConfig, 'configHash'> {
     framework = typed.framework as ConfigFramework;
   }
 
-  const thresholds: Required<ModuLensThresholds> = { ...DEFAULT_THRESHOLDS };
+  const thresholds: Required<CohescanThresholds> = { ...DEFAULT_THRESHOLDS };
   if (typed.thresholds !== undefined) {
     if (typed.thresholds === null || typeof typed.thresholds !== 'object' || Array.isArray(typed.thresholds)) {
       throw new ConfigError('Invalid config field "thresholds": expected an object.');
@@ -125,7 +125,7 @@ function validateRawConfig(raw: unknown): Omit<ModuLensConfig, 'configHash'> {
       if (!ALLOWED_THRESHOLD_KEYS.has(key)) {
         throw new ConfigError(`Unknown threshold key "thresholds.${key}".`);
       }
-      thresholds[key as keyof ModuLensThresholds] = assertPositiveInt(val, `thresholds.${key}`);
+      thresholds[key as keyof CohescanThresholds] = assertPositiveInt(val, `thresholds.${key}`);
     }
   }
 
@@ -151,7 +151,7 @@ function validateRawConfig(raw: unknown): Omit<ModuLensConfig, 'configHash'> {
   return { include, ignore, framework, thresholds, rules };
 }
 
-export function computeConfigHash(config: Omit<ModuLensConfig, 'configHash'>): string {
+export function computeConfigHash(config: Omit<CohescanConfig, 'configHash'>): string {
   const canonical = JSON.stringify({
     include: config.include,
     ignore: config.ignore,
@@ -180,7 +180,7 @@ export function loadConfig(
   rootDir: string,
   explicitConfigPath?: string,
   defaultIncludeOverride?: string[]
-): ModuLensConfig {
+): CohescanConfig {
   const realRoot = fs.realpathSync(rootDir);
   let rawConfig: unknown = {};
   let hasExplicitInclude = false;
@@ -202,22 +202,22 @@ export function loadConfig(
     rawConfig = parseJsonConfigFile(realCfg, explicitConfigPath);
     hasExplicitInclude = isRecordWithKey(rawConfig, 'include');
   } else {
-    const defaultCfgPath = path.join(rootDir, 'modulens.config.json');
+    const defaultCfgPath = path.join(rootDir, 'cohescan.config.json');
     const pkgPath = path.join(rootDir, 'package.json');
 
     if (fs.existsSync(defaultCfgPath)) {
       const realCfg = fs.realpathSync(defaultCfgPath);
       if (!isInsideRoot(realRoot, realCfg)) {
-        throw new ConfigError('modulens.config.json resolves outside project root.');
+        throw new ConfigError('cohescan.config.json resolves outside project root.');
       }
-      rawConfig = parseJsonConfigFile(realCfg, 'modulens.config.json');
+      rawConfig = parseJsonConfigFile(realCfg, 'cohescan.config.json');
       hasExplicitInclude = isRecordWithKey(rawConfig, 'include');
     } else if (fs.existsSync(pkgPath)) {
       const realPkg = fs.realpathSync(pkgPath);
       if (isInsideRoot(realRoot, realPkg)) {
         const pkgJson = parseJsonConfigFile(realPkg, 'package.json') as Record<string, unknown>;
-        if (pkgJson.modulens !== undefined) {
-          rawConfig = pkgJson.modulens;
+        if (pkgJson.cohescan !== undefined) {
+          rawConfig = pkgJson.cohescan;
           hasExplicitInclude = isRecordWithKey(rawConfig, 'include');
         }
       }

@@ -1,8 +1,8 @@
-# modulens
+# cohescan
 
 Static structural analyzer for **React**, **Next.js** (App & Pages Router), and **Vite** codebases.
 
-ModuLens finds two things generic linters miss without executing or building your project:
+Cohescan finds two things generic linters miss without executing or building your project:
 1. **Unrelated state islands inside a component** (a 400-line form with 1 cohesive state group passes; a 180-line component mixing search filters, row selection, and modal drafts gets flagged).
 2. **Data fetching coupled to `useEffect`** plus runtime import cycles and high local fan-out.
 
@@ -11,13 +11,13 @@ ModuLens finds two things generic linters miss without executing or building you
 ## Quick Start
 
 ```bash
-npx modulens audit
+npx cohescan audit
 ```
 
 Real output on `mckaywrigley/chatbot-ui` (204 files, 0.8s cold):
 
 ```text
-  ModuLens  v0.1.0
+  Cohescan  v0.1.0
   Project   chatbot-ui   Framework  Next.js (App Router)
   Files     204 audited / 142 component files
 
@@ -42,11 +42,11 @@ Real output on `mckaywrigley/chatbot-ui` (204 files, 0.8s cold):
   Note: Score estimates structural health; it is not comparable across tools or an objective quality guarantee.
 ```
 
-> **Monorepos:** `v0.1` does not auto-detect Turborepo/pnpm workspaces. Point `modulens` at each app directly (e.g. `npx modulens audit apps/web`).
+> **Monorepos:** `v0.1` does not auto-detect Turborepo/pnpm workspaces. Point `cohescan` at each app directly (e.g. `npx cohescan audit apps/web`).
 
 ---
 
-## How to Fix What ModuLens Flags
+## How to Fix What Cohescan Flags
 
 ### `component-bloat` (warning, base penalty 40)
 
@@ -119,9 +119,9 @@ function UsersList() {
 
 ---
 
-## How State Islands Work (and What ModuLens Cannot See)
+## How State Islands Work (and What Cohescan Cannot See)
 
-ModuLens builds a per-component graph of `useState`, `useReducer`, and custom hook bindings that are **both read and written** (`useRef`, `useContext`, `useFormContext`, read-only state, and setter-only destructurings are excluded). Two nodes merge into one island if:
+Cohescan builds a per-component graph of `useState`, `useReducer`, and custom hook bindings that are **both read and written** (`useRef`, `useContext`, `useFormContext`, read-only state, and setter-only destructurings are excluded). Two nodes merge into one island if:
 - Their setters are called in the same handler, effect, callback, or render-time `if` reset block
 - Both (or variables derived from them) are read in the same `useEffect` / `useMemo` / `useCallback` / render `const`
 - One initializes the other
@@ -136,23 +136,23 @@ ModuLens builds a per-component graph of `useState`, `useReducer`, and custom ho
 ## CLI, CI & JSON Output
 
 ```text
-npx modulens audit [dir]
+npx cohescan audit [dir]
   --format <terminal|json>   Default: terminal
   --top <n>                  High-confidence findings shown in terminal (default: 5)
   --ci                       Exit 1 if score < --min-score or any critical finding exists
   --min-score <n>            Passing threshold 0-100 used with --ci (default: 0)
   --strict                   Include medium-confidence advisories in score at half penalty
-  --config <path>            JSON config path (defaults to modulens.config.json or package.json#modulens)
+  --config <path>            JSON config path (defaults to cohescan.config.json or package.json#cohescan)
   --verbose                  Show all findings, advisories, suppressed, skipped, warnings, and file debt
 
-npx modulens explain <rule-id>
+npx cohescan explain <rule-id>
 ```
 
 **Exit codes:** `0` OK (or `0` components found) | `1` CI gate failed | `2` invalid CLI args or config | `3` internal error.
 
 ```yaml
 # GitHub Actions
-- run: npx modulens audit --ci --min-score 75
+- run: npx cohescan audit --ci --min-score 75
 ```
 
 <details>
@@ -218,7 +218,7 @@ npx modulens explain <rule-id>
 
 ## Configuration & Suppressions
 
-ModuLens only reads JSON configs (`modulens.config.json` or `"modulens"` in `package.json`)—it never executes `.ts`/`.js` config files or target project code. Most repos need no config; add one only to customize globs, rule levels (`off | info | warning | critical`), or thresholds:
+Cohescan only reads JSON configs (`cohescan.config.json` or `"cohescan"` in `package.json`)—it never executes `.ts`/`.js` config files or target project code. Most repos need no config; add one only to customize globs, rule levels (`off | info | warning | critical`), or thresholds:
 
 ```json
 {
@@ -240,8 +240,8 @@ ModuLens only reads JSON configs (`modulens.config.json` or `"modulens"` in `pac
 </details>
 
 Suppress individual lines or files inline (unknown rule IDs emit a warning):
-- `// modulens-ignore-next-line component-bloat`
-- `/* modulens-ignore-file high-fan-out */`
+- `// cohescan-ignore-next-line component-bloat`
+- `/* cohescan-ignore-file high-fan-out */`
 
 ---
 

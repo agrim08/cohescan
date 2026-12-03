@@ -11,7 +11,7 @@ import type { FileSummary } from '../../src/types.js';
 const tempDirs: string[] = [];
 
 function makeTempDir(): string {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'modulens-phase2-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cohescan-phase2-'));
   tempDirs.push(dir);
   return dir;
 }

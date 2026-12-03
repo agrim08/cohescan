@@ -1,22 +1,22 @@
 ---
-name: scaffold-modulens-v01
+name: scaffold-cohescan-v01
 description: >-
-  Bootstraps and validates the ModuLens v0.1 repository layout, build/test tooling,
+  Bootstraps and validates the Cohescan v0.1 repository layout, build/test tooling,
   runtime dependency budget, and milestone progression. Use when initializing the
   project or checking milestone readiness against the v0.1 PRD.
 ---
 
-# Scaffold ModuLens v0.1
+# Scaffold Cohescan v0.1
 
-Use this workflow when setting up the initial `modulens` package or auditing milestone progress against `rules.md` (Sections 6 and 12).
+Use this workflow when setting up the initial `cohescan` package or auditing milestone progress against `rules.md` (Sections 6 and 12).
 
 ## Steps
 
 1. **Confirm v0.1 Decisions Before Committing Metadata**
-   - Check Section 15 of `rules.md` if `package.json` or npm publish config is being finalized (license defaulting to MIT, `modulens` package name availability, whether `hook-soup` stays in v0.1).
+   - Check Section 15 of `rules.md` if `package.json` or npm publish config is being finalized (license defaulting to MIT, `cohescan` package name availability, whether `hook-soup` stays in v0.1).
 
 2. **Initialize Package & Tooling**
-   - Configure `package.json` with `"bin": { "modulens": ... }`, ESM output via `tsup`, and tests via `vitest`.
+   - Configure `package.json` with `"bin": { "cohescan": ... }`, ESM output via `tsup`, and tests via `vitest`.
    - Keep runtime `dependencies` at **6 or fewer**:
      - `oxc-parser` (pinned version to isolate AST shape changes)
      - `oxc-resolver`
@@ -46,7 +46,7 @@ Use this workflow when setting up the initial `modulens` package or auditing mil
    - **Week 1:** Discovery, `oxc-parser` integration, per-file summaries, `oxc-resolver`, local import graph, `circular-dependency`, `high-fan-out`, JSON reporter.
    - **Week 2:** State islands algorithm (with 5+ documented realistic examples), `component-bloat`, `hook-soup`, suppression comments.
    - **Week 3:** `fetch-in-effect`, integer scoring (`s1`), terminal reporter, `--ci`/`--min-score`, `explain`, JSON config validation.
-   - **Week 4:** Corpus calibration (`tests/corpus/results.json`), constant tuning, README + rule docs, `npx modulens audit` verification.
+   - **Week 4:** Corpus calibration (`tests/corpus/results.json`), constant tuning, README + rule docs, `npx cohescan audit` verification.
 
 ## Validation
 

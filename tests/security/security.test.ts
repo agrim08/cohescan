@@ -18,7 +18,7 @@ afterEach(() => {
 
 describe('Phase 5: static-only security guarantees', () => {
   it('never executes postinstall, next.config.js, or exfiltrating module code and makes zero network calls', async () => {
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'modulens-sec-'));
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cohescan-sec-'));
     tempDirs.push(dir);
     fs.mkdirSync(path.join(dir, 'src'), { recursive: true });
 
@@ -80,7 +80,7 @@ describe('Phase 5: static-only security guarantees', () => {
   });
 
   it('enforces root-boundary containment for symlink paths', () => {
-    const root = path.resolve(os.tmpdir(), 'modulens-root');
+    const root = path.resolve(os.tmpdir(), 'cohescan-root');
     const inside = path.resolve(root, 'src', 'Button.tsx');
     const outside = path.resolve(os.tmpdir(), 'outside-secret.tsx');
     expect(isInsideRoot(root, inside)).toBe(true);

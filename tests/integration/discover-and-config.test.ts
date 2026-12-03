@@ -8,7 +8,7 @@ import { detectFramework } from '../../src/frameworks/detect.js';
 const tempDirs: string[] = [];
 
 function makeTempDir(): string {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'modulens-phase1-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cohescan-phase1-'));
   tempDirs.push(dir);
   return dir;
 }
@@ -43,27 +43,27 @@ describe('Phase 1: framework detection, config loading, and discovery', () => {
 
   it('rejects non-JSON configs and invalid fields with ConfigError', () => {
     const dir = makeTempDir();
-    fs.writeFileSync(path.join(dir, 'modulens.config.ts'), 'export default {}');
+    fs.writeFileSync(path.join(dir, 'cohescan.config.ts'), 'export default {}');
 
-    expect(() => loadConfig(dir, 'modulens.config.ts')).toThrow(ConfigError);
+    expect(() => loadConfig(dir, 'cohescan.config.ts')).toThrow(ConfigError);
 
-    fs.writeFileSync(path.join(dir, 'modulens.config.json'), JSON.stringify({ framework: 'remix' }));
+    fs.writeFileSync(path.join(dir, 'cohescan.config.json'), JSON.stringify({ framework: 'remix' }));
     expect(() => loadConfig(dir)).toThrow(ConfigError);
 
     fs.writeFileSync(
-      path.join(dir, 'modulens.config.json'),
+      path.join(dir, 'cohescan.config.json'),
       JSON.stringify({ rules: { 'component-bloat': 'error' } })
     );
     expect(() => loadConfig(dir)).toThrow(ConfigError);
   });
 
-  it('loads valid modulens.config.json or package.json modulens key', () => {
+  it('loads valid cohescan.config.json or package.json cohescan key', () => {
     const dir = makeTempDir();
     fs.writeFileSync(
       path.join(dir, 'package.json'),
       JSON.stringify({
         name: 'demo',
-        modulens: {
+        cohescan: {
           framework: 'vite',
           thresholds: { highFanOutImports: 20 },
           rules: { 'hook-soup': 'off' },
@@ -99,11 +99,11 @@ describe('Phase 1: framework detection, config loading, and discovery', () => {
     expect(detectFramework(dir, 'nextjs-app').framework).toBe('next-app');
     expect(detectFramework(dir, 'nextjs-pages').framework).toBe('next-pages');
 
-    fs.writeFileSync(path.join(dir, 'modulens.config.json'), JSON.stringify({ unknownKey: true }));
+    fs.writeFileSync(path.join(dir, 'cohescan.config.json'), JSON.stringify({ unknownKey: true }));
     expect(() => loadConfig(dir)).toThrow(ConfigError);
 
     fs.writeFileSync(
-      path.join(dir, 'modulens.config.json'),
+      path.join(dir, 'cohescan.config.json'),
       JSON.stringify({ thresholds: { componentBloatEloc: -5 } })
     );
     expect(() => loadConfig(dir)).toThrow(ConfigError);

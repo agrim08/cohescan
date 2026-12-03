@@ -1,12 +1,12 @@
 ---
-name: calibrate-modulens-corpus
+name: calibrate-cohescan-corpus
 description: >-
   Executes the Section 9 corpus calibration and precision-measurement workflow
   to measure actionable rates, tune scoring constants, and lock scoring versions.
   Use when calibrating v0.1 rules or tuning scoring constants against real repos.
 ---
 
-# Calibrate ModuLens Against the Corpus
+# Calibrate Cohescan Against the Corpus
 
 Use this workflow to execute Section 9 of `rules.md` before locking scoring constants or shipping `0.1.0`.
 
@@ -19,7 +19,7 @@ Use this workflow to execute Section 9 of `rules.md` before locking scoring cons
 
 1. **Verify & Prepare the Corpus**
    - Confirm local checkouts exist for the approved corpus in `rules.md` Section 9 (e.g., `vercel/commerce`, `calcom/cal.com`, `dubinc/dub`, `documenso/documenso`, `formbricks/formbricks`, `shadcn-ui/taxonomy`, `midday-ai/midday`, `mckaywrigley/chatbot-ui`, `excalidraw/excalidraw`, smaller Vite repos, and dogfood repos).
-   - Ensure ModuLens analyzes each repo completely offline with zero network calls or builds.
+   - Ensure Cohescan analyzes each repo completely offline with zero network calls or builds.
 
 2. **Run Built CLI Across Corpus**
    - Run the built CLI with `--format json` on each corpus repo and store aggregated outputs in `tests/corpus/results.json`.

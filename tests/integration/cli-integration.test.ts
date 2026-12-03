@@ -11,7 +11,7 @@ const CLI_ENTRY = path.resolve('dist/cli/index.js');
 const tempDirs: string[] = [];
 
 function makeTempProject(): string {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'modulens-int-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cohescan-int-'));
   tempDirs.push(dir);
   return dir;
 }

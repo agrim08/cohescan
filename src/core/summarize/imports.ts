@@ -6,7 +6,7 @@ export function extractSuppressions(parsed: ParsedFileSuccess): SuppressionDirec
   const directives: SuppressionDirective[] = [];
   for (const comment of parsed.comments) {
     const text = comment.value.trim();
-    const nextLineMatch = /^modulens-ignore-next-line\s+(.+)$/.exec(text);
+    const nextLineMatch = /^cohescan-ignore-next-line\s+(.+)$/.exec(text);
     if (nextLineMatch) {
       const commentLine = parsed.getLine(comment.start);
       const tokens = nextLineMatch[1]!.split(/[\s,]+/).filter(Boolean);
@@ -20,7 +20,7 @@ export function extractSuppressions(parsed: ParsedFileSuccess): SuppressionDirec
       continue;
     }
 
-    const fileMatch = /^modulens-ignore-file\s+(.+)$/.exec(text);
+    const fileMatch = /^cohescan-ignore-file\s+(.+)$/.exec(text);
     if (fileMatch) {
       const commentLine = parsed.getLine(comment.start);
       const tokens = fileMatch[1]!.split(/[\s,]+/).filter(Boolean);

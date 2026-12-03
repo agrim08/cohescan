@@ -41,8 +41,8 @@ describe('Phase 2: parse robustness and per-file summary', () => {
 
   it('extracts state bindings, effects, derived scopes, suppressions, and eLOC exemptions', () => {
     const code = `
-      // modulens-ignore-next-line component-bloat
-      /* modulens-ignore-file hook-soup */
+      // cohescan-ignore-next-line component-bloat
+      /* cohescan-ignore-file hook-soup */
       import { useState, useEffect, useMemo, useRef } from 'react';
       import type { User } from './types';
       import { apiClient } from './api';

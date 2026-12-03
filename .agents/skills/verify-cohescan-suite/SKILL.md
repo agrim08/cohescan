@@ -1,12 +1,12 @@
 ---
-name: verify-modulens-suite
+name: verify-cohescan-suite
 description: >-
-  Runs and audits the complete ModuLens v0.1 verification suite across fixtures,
+  Runs and audits the complete Cohescan v0.1 verification suite across fixtures,
   parse robustness, import resolution, determinism, security sandboxing, scoring
   math, and CLI exit codes. Use before milestones, PRs, or releases.
 ---
 
-# Verify ModuLens v0.1 Test Suite
+# Verify Cohescan v0.1 Test Suite
 
 Use this workflow to validate every acceptance criterion in Sections 11 and 13 of `rules.md`.
 
