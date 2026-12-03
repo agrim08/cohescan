@@ -14,7 +14,7 @@
   },
   "type": "module",
   "bin": {
-    "cohescan": "./dist/cli/index.js"
+    "cohescan": "dist/cli/index.js"
   },
   "main": "./dist/cli/index.js",
   "keywords": [
